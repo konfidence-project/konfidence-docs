@@ -19,7 +19,9 @@
     "test:prose": "vale --no-global --config=.vale.ini test --coverage .vale",
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview"
+    "preview": "vitepress preview",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "dependencies": {
     "lucide-vue-next": "^1.0.0"
@@ -29,6 +31,7 @@
     "markdownlint-cli2": "0.24.2",
     "markdownlint-cli2-formatter-sarif": "0.0.5",
     "mermaid": "^11.17.2",
+    "oxfmt": "^0.77.0",
     "vitepress": "2.0.0-alpha.21",
     "vitepress-openapi": "^0.2.21",
     "vitepress-plugin-mermaid": "2.0.17"

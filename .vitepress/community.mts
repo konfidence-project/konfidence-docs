@@ -23,9 +23,7 @@ export const communitySidebar: DefaultTheme.SidebarItem[] = [
   {
     text: "From the community",
     collapsed: false,
-    items: [
-      { text: "Talks and podcasts", link: "/docs/extend-customize/talks-and-podcasts" },
-    ],
+    items: [{ text: "Talks and podcasts", link: "/docs/extend-customize/talks-and-podcasts" }],
   },
   {
     text: "Contribute",
