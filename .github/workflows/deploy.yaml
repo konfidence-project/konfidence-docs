@@ -38,8 +38,9 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Test Mermaid rendering
-        run: pnpm test:mermaid
+      # every test except the link tests, which need lychee and run in lychee.yaml
+      - name: Test the tooling
+        run: pnpm test:unit
       - name: Build with VitePress
         run: pnpm build
       - name: Upload artifact
