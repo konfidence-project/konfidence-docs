@@ -15,6 +15,18 @@ There are some important things to know:
 
 Contributors will be asked to accept a DCO before they submit their first pull request to this project. This happens automatically during the submission process. SAP uses [the standard DCO text of the Linux Foundation](https://developercertificate.org/).
 
+## Signing commits and tags
+
+Use GPG to sign local commits and tags so GitHub can verify their signatures. Follow the official GitHub instructions in this order, selecting your operating system where available:
+
+1. **Create a signing key.** Follow [Generating a new GPG key](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to install GPG and generate a key, unless you already have a suitable key. Use an email address verified on your GitHub account.
+2. **Register the public key.** Follow [Adding a GPG key to your GitHub account](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account). Upload only the public key; keep the private key and passphrase secret.
+3. **Configure Git.** Follow [Telling Git about your GPG key](https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key#telling-git-about-your-gpg-key) to select your signing key and match your commit email to the key and your verified GitHub email. Optionally, enable signing by default as described there.
+4. **Sign and push a commit.** Follow [Signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits). Use `git commit -S -m "<commit-message>"`, then push your branch and check for the **Verified** badge on GitHub.
+5. **Sign tags when needed.** Follow [Signing tags](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-tags). Use `git tag -s <tag-name>`, verify it with `git tag -v <tag-name>`, and publish it with `git push origin <tag-name>`.
+
+Commit signing is separate from accepting the DCO above; one does not replace the other.
+
 ## Contributing with generative AI
 
 Generative AI can support both code and documentation contributions. Contributors remain responsible for everything they submit, regardless of whether an AI tool helped create it.
