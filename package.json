@@ -2,12 +2,10 @@
   "name": "konfidence-docs",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
   "main": "index.js",
-  "engines": {
-    "node": ">=24.0.0",
-    "pnpm": ">=10.2.0"
-  },
-  "packageManager": "pnpm@10.25.0",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint:markdown": "markdownlint-cli2",
@@ -23,9 +21,9 @@
     "build": "vitepress build",
     "preview": "vitepress preview"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "dependencies": {
+    "lucide-vue-next": "^1.0.0"
+  },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "markdownlint-cli2": "0.24.1",
@@ -35,7 +33,9 @@
     "vitepress-openapi": "^0.2.16",
     "vitepress-plugin-mermaid": "2.0.17"
   },
-  "dependencies": {
-    "lucide-vue-next": "^1.0.0"
-  }
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "packageManager": "pnpm@11.27.1"
 }
