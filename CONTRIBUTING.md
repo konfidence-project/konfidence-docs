@@ -15,15 +15,14 @@ There are some important things to know:
 
 Contributors will be asked to accept a DCO before they submit their first pull request to this project. This happens automatically during the submission process. SAP uses [the standard DCO text of the Linux Foundation](https://developercertificate.org/).
 
-## Signing commits and tags
+## Signing commits
 
-Use GPG to sign local commits and tags so GitHub can verify their signatures. Follow the official GitHub instructions in this order, selecting your operating system where available:
+GitHub supports commit signing with GPG, SSH, and S/MIME. Follow the official GitHub instructions in this order, selecting your signing method and operating system where available:
 
-1. **Create a signing key.** Follow [Generating a new GPG key](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to install GPG and generate a key, unless you already have a suitable key. Use an email address verified on your GitHub account.
-2. **Register the public key.** Follow [Adding a GPG key to your GitHub account](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account). Upload only the public key; keep the private key and passphrase secret.
-3. **Configure Git.** Follow [Telling Git about your GPG key](https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key#telling-git-about-your-gpg-key) to select your signing key and match your commit email to the key and your verified GitHub email. Optionally, enable signing by default as described there.
+1. **Choose a signing method and prepare your key.** Start with [About commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification) and follow the setup links for GPG, SSH, or S/MIME. For GPG, see [Generating a new GPG key](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key). Reuse a suitable existing key or create a new one; S/MIME requires an X.509 certificate.
+2. **Register your key if needed.** Add your GPG public key or SSH signing key to your GitHub account using the instructions for your chosen method. S/MIME does not require uploading a public key to GitHub. Keep private keys and passphrases secret.
+3. **Configure Git.** Follow [Telling Git about your signing key](https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key) for your chosen method, including its email and identity requirements. See [Setting your commit email address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) to check or change the address Git uses. Optionally, enable commit signing by default as described in the signing key instructions.
 4. **Sign and push a commit.** Follow [Signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits). Use `git commit -S -m "<commit-message>"`, then push your branch and check for the **Verified** badge on GitHub.
-5. **Sign tags when needed.** Follow [Signing tags](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-tags). Use `git tag -s <tag-name>`, verify it with `git tag -v <tag-name>`, and publish it with `git push origin <tag-name>`.
 
 Commit signing is separate from accepting the DCO above; one does not replace the other.
 
