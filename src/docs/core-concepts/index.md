@@ -1,6 +1,6 @@
 ---
 title: Core concepts
-description: Understand the fundamental concepts, architecture patterns, and key components that power Konfidence.
+description: Understand Konfidence's artifacts, vectors, landscapes, stages, deployment model, and delivery flow.
 outline: deep
 editLink: true
 lastUpdated: true

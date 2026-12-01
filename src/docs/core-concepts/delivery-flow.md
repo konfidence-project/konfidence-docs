@@ -101,5 +101,5 @@ Read these pages for the surrounding concepts and task-oriented guidance:
 - [Vectors and Artifacts](./vectors-and-artifacts.md) explains the package model behind artifacts, aliases, and immutable vectors.
 - [Landscapes and stages](./landscapes-and-stages.md) explains how operational contexts and delivery checkpoints remain separate.
 - [System architecture](../deploy-operate/plan/system-architecture.md) explains how Konfidence and landscapes divide responsibility.
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md) explains the task-oriented flow for assembling vectors.
+- [Assemble vectors](../develop-integrate/observe-improve/build-vectors.md) explains the task-oriented flow for assembling vectors.
 - [Set up and run promotion flows](../deploy-operate/manage-delivery/promote-vectors.md) explains promotion configuration, approval, and inspection.

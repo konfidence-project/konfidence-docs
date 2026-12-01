@@ -8,9 +8,7 @@ head:
       content: "0; url=getting-started/quickstart"
 ---
 
-<script setup>
-import { onMounted } from 'vue'
-import { useRouter } from 'vitepress'
+# Documentation guide
 
 const router = useRouter()
 // relative, so every version's copy of this page opens its own quickstart

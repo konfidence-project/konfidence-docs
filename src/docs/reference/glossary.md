@@ -25,7 +25,7 @@ Continuous integration (CI) pipelines publish artifacts to an OCM-compliant repo
 - [Advanced features](../develop-integrate/advanced-features/index.md)
 - [Author a Helm artifact](../develop-integrate/artifact-types/helm.md)
 - [Author a Kustomize artifact](../develop-integrate/artifact-types/kustomize.md)
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md)
+- [Assemble vectors](../develop-integrate/observe-improve/build-vectors.md)
 - [Choose a deployer](../deploy-operate/install/deployer/overview.md)
 - [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
 - [Configure signing and verification](../develop-integrate/advanced-features/configure-signing-and-verification.md)
@@ -35,7 +35,7 @@ Continuous integration (CI) pipelines publish artifacts to an OCM-compliant repo
 - [Deliver an application](../getting-started/deliver-an-application.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
 - [Deployment model](../core-concepts/deployment-model.md)
-- [Develop & Integrate](../develop-integrate/index.md)
+- [Build & Assemble](../build-assemble/index.md)
 - [Grant teams access to a project](../deploy-operate/control-access/access-control.md)
 - [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
@@ -260,7 +260,7 @@ Each stage belongs to a landscape and uses the deployment targets configured the
 
 ::: details Pages that use this term
 
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md)
+- [Assemble vectors](../develop-integrate/observe-improve/build-vectors.md)
 - [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
 - [Core concepts](../core-concepts/index.md)
 - [Create a landscape](../deploy-operate/manage-delivery/landscapes.md)
@@ -294,7 +294,7 @@ Any change to an artifact reference or to the configuration creates a new vector
 - [Advanced features](../develop-integrate/advanced-features/index.md)
 - [Author a Helm artifact](../develop-integrate/artifact-types/helm.md)
 - [Author a Kustomize artifact](../develop-integrate/artifact-types/kustomize.md)
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md)
+- [Assemble vectors](../develop-integrate/observe-improve/build-vectors.md)
 - [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
 - [Configure signing and verification](../develop-integrate/advanced-features/configure-signing-and-verification.md)
 - [Core concepts](../core-concepts/index.md)
@@ -464,7 +464,7 @@ A `VectorTemplate` is a custom resource that defines how Konfidence assembles a 
 
 - [Add configuration to a vector](../develop-integrate/vector-data/vector-configuration.md)
 - [Advanced features](../develop-integrate/advanced-features/index.md)
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md)
+- [Assemble vectors](../develop-integrate/observe-improve/build-vectors.md)
 - [Configure signing and verification](../develop-integrate/advanced-features/configure-signing-and-verification.md)
 - [Create a project](../deploy-operate/control-access/projects.md)
 - [Deliver an application](../getting-started/deliver-an-application.md)

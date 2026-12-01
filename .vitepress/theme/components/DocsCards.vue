@@ -1,6 +1,6 @@
 <template>
   <div class="docs-cards-wrapper">
-    <h1>Documentation overview</h1>
+    <h1>Documentation guide</h1>
     <p class="intro">Not sure where to start? Pick the section that fits your work.</p>
 
     <div class="docs-cards">
@@ -111,7 +111,7 @@
       </a>
       -->
 
-      <a href="/docs/extend-customize/" class="docs-card docs-card--orange">
+      <a href="/docs/extend-customize/code-of-conduct" class="docs-card docs-card--orange">
         <div class="card-header">
           <div class="card-icon">
             <svg
