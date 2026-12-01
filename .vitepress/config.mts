@@ -1,22 +1,6 @@
-import { readdirSync, readFileSync } from "node:fs";
 import { defineConfig } from "vitepress";
+import { communitySidebar } from "./community.mts";
 import { MermaidMarkdown, MermaidPlugin } from "vitepress-plugin-mermaid";
-
-// ADR pages are numbered by id; the sidebar lists them from their
-// frontmatter so adding a record never needs a config change
-const adrDir = "src/docs/extend-customize/decisions";
-const adrItems = readdirSync(adrDir)
-  .filter((f) => /^adr-\d{4}-.*\.md$/.test(f))
-  .sort()
-  .map((f) => {
-    const src = readFileSync(`${adrDir}/${f}`, "utf8");
-    const id = src.match(/^id:\s*ADR-(\d{4})/m)?.[1] ?? f.slice(4, 8);
-    const title = src.match(/^title:\s*"?(.*?)"?\s*$/m)?.[1] ?? f;
-    return {
-      text: `${id} · ${title}`,
-      link: `/docs/extend-customize/decisions/${f.replace(/\.md$/, "")}`,
-    };
-  });
 
 // pre-release mode: shows the banner and pre-alpha badge; build with
 // KONFIDENCE_PRERELEASE=false to hide them
@@ -85,7 +69,18 @@ export default defineConfig({
     siteTitle: false,
 
     // Navigation bar
-    nav: [{ text: "Docs", link: "/docs/getting-started/quickstart" }],
+    nav: [
+      {
+        text: "Docs",
+        link: "/docs/getting-started/quickstart",
+        activeMatch: "^/docs/(?!extend-customize(?:/|$))",
+      },
+      {
+        text: "Community",
+        link: "/docs/extend-customize/code-of-conduct",
+        activeMatch: "^/docs/extend-customize/",
+      },
+    ],
 
     socialLinks: [
       { icon: "github", link: "https://github.com/konfidence-project" },
@@ -93,6 +88,7 @@ export default defineConfig({
 
     // Sidebar navigation
     sidebar: {
+      "/docs/extend-customize/": communitySidebar,
       "/docs/": [
         {
           text: "Getting started",
@@ -336,31 +332,6 @@ export default defineConfig({
                   link: "/docs/deploy-operate/manage-delivery/promote-vectors",
                 },
               ],
-            },
-          ],
-        },
-        {
-          text: "Extend & Customize",
-          collapsed: true,
-          items: [
-            {
-              text: "Contributing",
-              link: "/docs/extend-customize/code-of-conduct",
-            },
-            {
-              text: "Local development",
-              link: "/docs/extend-customize/local-development",
-            },
-            { text: "Style guide", link: "/docs/extend-customize/styleguide" },
-            {
-              text: "Guide templates",
-              link: "/docs/extend-customize/guide-templates",
-            },
-            {
-              text: "Architecture decisions",
-              link: "/docs/extend-customize/decisions/",
-              collapsed: true,
-              items: adrItems,
             },
           ],
         },

@@ -43,4 +43,4 @@ Use [Configure deployment targets for a landscape](../../manage-delivery/deploym
 - [Install the Kubernetes deployer](./kubernetes.md) supports Helm and Kustomize artifact types.
 - [Configure deployment targets for a landscape](../../manage-delivery/deployment-targets.md) configures destinations for supported types.
 - [Types of artifacts](../../../develop-integrate/artifact-types/index.md) describes supported artifact types for application developers.
-- [Extend & Customize](../../../extend-customize/index.md) introduces extension development.
+- [Community](../../../extend-customize/index.md) links to contribution guidelines and development resources.
