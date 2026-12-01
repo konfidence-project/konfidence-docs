@@ -1,12 +1,12 @@
 ---
-title: Build vectors
+title: Assemble vectors
 description: Define a VectorTemplate to assemble an immutable vector from published artifacts.
 outline: [2, 3]
 editLink: true
 lastUpdated: true
 ---
 
-# Build vectors
+# Assemble vectors {#build-vectors}
 
 <!--
   Content type (Diátaxis): How-to guide - an application developer defines a

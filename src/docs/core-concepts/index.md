@@ -1,6 +1,6 @@
 ---
 title: Core concepts
-description: Understand the fundamental concepts, architecture patterns, and key components that power Konfidence.
+description: Understand Konfidence's artifacts, vectors, landscapes, stages, deployment model, and delivery flow.
 outline: deep
 editLink: true
 lastUpdated: true
@@ -17,5 +17,8 @@ Learn the mental models behind Konfidence before configuring [delivery flows](..
 
 ## Related
 
-- [Develop & Integrate](/docs/develop-integrate/) - Integration guides for developers
-- [Deploy & Operate](/docs/deploy-operate/plan/system-architecture) - Installation and operations guides
+Continue with the section that matches your work:
+
+- [Install & Configure](../install-configure/index.md) helps platform teams plan, install, and configure the platform and its deployers.
+- [Build & Assemble](../build-assemble/index.md) helps developers publish artifacts and assemble vectors.
+- [Deploy & Promote](../deploy-promote/index.md) helps delivery teams deploy and promote application versions.

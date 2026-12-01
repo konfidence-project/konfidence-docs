@@ -233,7 +233,7 @@ Add `--log-level=debug` to any failing command for more detailed output.
 
 Use the following guides to build vectors and review related artifact requirements:
 
-- [Build vectors](../observe-improve/build-vectors.md) from your published artifacts.
+- [Assemble vectors](../observe-improve/build-vectors.md) from your published artifacts.
 - Read [Vectors and artifacts](../../core-concepts/vectors-and-artifacts.md) to understand how component versions and aliases become part of a vector.
 - Check [Author a Helm artifact](./helm.md) or [Author a Kustomize artifact](./kustomize.md) for packaging requirements.
 - [Configure signing and verification](../advanced-features/configure-signing-and-verification.md) if your environment requires signed artifacts.

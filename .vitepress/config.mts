@@ -95,7 +95,12 @@ export default defineConfig({
     sidebar: {
       "/docs/": [
         {
+          text: "Documentation guide",
+          link: "/docs/",
+        },
+        {
           text: "Getting started",
+          link: "/docs/getting-started/",
           collapsed: false,
           items: [
             {
@@ -114,6 +119,7 @@ export default defineConfig({
         },
         {
           text: "Core concepts",
+          link: "/docs/core-concepts/",
           collapsed: true,
           items: [
             {
@@ -135,83 +141,8 @@ export default defineConfig({
           ],
         },
         {
-          text: "Develop & Integrate",
-          collapsed: true,
-          items: [
-            {
-              text: "Your application in Konfidence",
-              link: "/docs/develop-integrate/prepare-your-application",
-            },
-            {
-              text: "Artifacts",
-              link: "/docs/develop-integrate/artifact-types/",
-              items: [
-                {
-                  text: "Types of artifacts",
-                  link: "/docs/develop-integrate/artifact-types/",
-                },
-                {
-                  text: "Kustomize",
-                  link: "/docs/develop-integrate/artifact-types/kustomize",
-                },
-                {
-                  text: "Helm",
-                  link: "/docs/develop-integrate/artifact-types/helm",
-                },
-                {
-                  text: "Publish artifacts",
-                  link: "/docs/develop-integrate/artifact-types/publish-artifacts",
-                },
-              ],
-            },
-            {
-              text: "Build vectors",
-              link: "/docs/develop-integrate/observe-improve/build-vectors",
-            },
-            {
-                text: "Advanced features",
-                link: "/docs/develop-integrate/advanced-features/",
-                items: [
-                    {
-                        text: "Read feature flags in your application",
-                        link: "/docs/develop-integrate/advanced-features/feature-flags",
-                    },
-                    {
-                        text: "Expose a Service through stage ingress",
-                        link: "/docs/develop-integrate/advanced-features/expose-service",
-                    },
-                    {
-                        text: "Configure signing and verification",
-                        link: "/docs/develop-integrate/advanced-features/configure-signing-and-verification",
-                    },
-                    {
-                        text: "Vector Data / Configuration",
-                        collapsed: true,
-                        items: [
-                            {
-                                text: "Overview",
-                                link: "/docs/develop-integrate/vector-data/overview",
-                            },
-                            {
-                                text: "Add configuration to a vector",
-                                link: "/docs/develop-integrate/vector-data/vector-configuration",
-                            },
-                            {
-                                text: "Add deployment results to an artifact",
-                                link: "/docs/develop-integrate/vector-data/deployment-results",
-                            },
-                            {
-                                text: "Access vector data in your application",
-                                link: "/docs/develop-integrate/vector-data/access-vector-data",
-                            },
-                        ],
-                    },
-                ],
-            },
-          ],
-        },
-        {
-          text: "Deploy & Operate",
+          text: "Install & Configure",
+          link: "/docs/install-configure/",
           collapsed: true,
           items: [
             {
@@ -243,40 +174,39 @@ export default defineConfig({
                   link: "/docs/deploy-operate/install/expose-api",
                 },
                 {
-                  text: "Choose and install deployers",
-                  collapsed: true,
-                  items: [
-                    {
-                      text: "Choose a deployer",
-                      link: "/docs/deploy-operate/install/deployer/overview",
-                    },
-                    {
-                      text: "Install the Kubernetes deployer",
-                      link: "/docs/deploy-operate/install/deployer/kubernetes",
-                    },
-                    {
-                      text: "Supported Gateways",
-                      collapsed: true,
-                      items: [
-                        {
-                          text: "Envoy Gateway",
-                          link: "/docs/deploy-operate/install/deployer/kubernetes/envoy-gateway",
-                        },
-                        {
-                          text: "Istio",
-                          link: "/docs/deploy-operate/install/deployer/kubernetes/istio",
-                        },
-                        {
-                          text: "Traefik",
-                          link: "/docs/deploy-operate/install/deployer/kubernetes/traefik",
-                        },
-                      ],
-                    },
-                  ],
-                },
-                {
                   text: "Connect artifact registries",
                   link: "/docs/deploy-operate/install/connect-registries",
+                },
+              ],
+            },
+            {
+              text: "Install deployers",
+              items: [
+                {
+                  text: "Choose a deployer",
+                  link: "/docs/deploy-operate/install/deployer/overview",
+                },
+                {
+                  text: "Install the Kubernetes deployer",
+                  link: "/docs/deploy-operate/install/deployer/kubernetes",
+                },
+                {
+                  text: "Supported gateways",
+                  collapsed: false,
+                  items: [
+                    {
+                      text: "Envoy Gateway",
+                      link: "/docs/deploy-operate/install/deployer/kubernetes/envoy-gateway",
+                    },
+                    {
+                      text: "Istio",
+                      link: "/docs/deploy-operate/install/deployer/kubernetes/istio",
+                    },
+                    {
+                      text: "Traefik",
+                      link: "/docs/deploy-operate/install/deployer/kubernetes/traefik",
+                    },
+                  ],
                 },
               ],
             },
@@ -324,11 +254,84 @@ export default defineConfig({
                 },
               ],
             },
+          ],
+        },
+        {
+          text: "Build & Assemble",
+          link: "/docs/build-assemble/",
+          collapsed: true,
+          items: [
+            {
+              text: "Prepare your application",
+              link: "/docs/develop-integrate/prepare-your-application",
+            },
+            {
+              text: "Artifacts",
+              link: "/docs/develop-integrate/artifact-types/",
+              items: [
+                {
+                  text: "Choose artifact types",
+                  link: "/docs/develop-integrate/artifact-types/",
+                },
+                {
+                  text: "Author a Helm artifact",
+                  link: "/docs/develop-integrate/artifact-types/helm",
+                },
+                {
+                  text: "Author a Kustomize artifact",
+                  link: "/docs/develop-integrate/artifact-types/kustomize",
+                },
+                {
+                  text: "Publish artifacts",
+                  link: "/docs/develop-integrate/artifact-types/publish-artifacts",
+                },
+              ],
+            },
+            {
+              text: "Assemble vectors",
+              link: "/docs/develop-integrate/observe-improve/build-vectors",
+            },
+            {
+              text: "Application configuration",
+              items: [
+                {
+                  text: "Vector data overview",
+                  link: "/docs/develop-integrate/vector-data/overview",
+                },
+                {
+                  text: "Add configuration to a vector",
+                  link: "/docs/develop-integrate/vector-data/vector-configuration",
+                },
+                {
+                  text: "Access vector data in your application",
+                  link: "/docs/develop-integrate/vector-data/access-vector-data",
+                },
+                {
+                  text: "Read feature flags in your application",
+                  link: "/docs/develop-integrate/advanced-features/feature-flags",
+                },
+                {
+                  text: "Expose a Service through stage ingress",
+                  link: "/docs/develop-integrate/advanced-features/expose-service",
+                },
+                {
+                  text: "Configure signing and verification",
+                  link: "/docs/develop-integrate/advanced-features/configure-signing-and-verification",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          text: "Deploy & Promote",
+          link: "/docs/deploy-promote/",
+          collapsed: true,
+          items: [
             {
               text: "Run delivery",
               items: [
                 {
-                  text: "Create a stage",
+                  text: "Create a stage and deploy a vector",
                   link: "/docs/deploy-operate/manage-delivery/stages",
                 },
                 {
@@ -336,6 +339,10 @@ export default defineConfig({
                   link: "/docs/deploy-operate/manage-delivery/promote-vectors",
                 },
               ],
+            },
+            {
+              text: "Add deployment results to an artifact",
+              link: "/docs/develop-integrate/vector-data/deployment-results",
             },
           ],
         },

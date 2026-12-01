@@ -58,4 +58,4 @@ A CI pipeline publishes each artifact as a component version. [`VectorTemplate`]
 - [Delivery flow](./delivery-flow.md) explains how vectors move from build outputs to controlled [stage](../reference/glossary.md#stage) state.
 - [Landscapes and stages](./landscapes-and-stages.md) explains where vectors are delivered and how stages express the desired application version.
 - [Publish artifacts](../develop-integrate/artifact-types/publish-artifacts.md) explains the task-oriented flow for packaging and publishing build outputs as artifacts, including optional alias creation.
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md) explains the task-oriented flow for assembling vectors.
+- [Assemble vectors](../develop-integrate/observe-improve/build-vectors.md) explains the task-oriented flow for assembling vectors.

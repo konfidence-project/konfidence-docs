@@ -340,7 +340,7 @@ Any verification or signing failure stops the current reconciliation.
 ### Optional: Verify a base vector
 
 If you inherit artifacts from an existing base vector, enable the commented `verifyVector` block in the example to verify that vector.
-For the vector-building workflow, see [Build vectors](../observe-improve/build-vectors.md).
+For the vector-building workflow, see [Assemble vectors](../observe-improve/build-vectors.md).
 
 ### Optional: Pin signature parameters
 
@@ -395,7 +395,7 @@ That configuration is outside the assembly task covered here.
 
 For the next parts of your application delivery workflow, see:
 
-- [Build vectors](../observe-improve/build-vectors.md).
+- [Assemble vectors](../observe-improve/build-vectors.md).
 - [Set up and run promotion flows](../../deploy-operate/manage-delivery/promote-vectors.md).
 - [Landscapes and stages](../../core-concepts/landscapes-and-stages.md) for security boundaries.
 
@@ -508,7 +508,7 @@ Retained for reuse: background reading moved out of the prerequisites; credentia
 
 ## Next steps
 
-- [Build vectors](../observe-improve/build-vectors.md)
+- [Assemble vectors](../observe-improve/build-vectors.md)
 - [Set up and run promotion flows](../../deploy-operate/manage-delivery/promote-vectors.md)
 - [Landscapes and stages — security boundaries](../../core-concepts/landscapes-and-stages.md)
 -->
