@@ -88,6 +88,12 @@ A user checking 10 vector deployments repeatedly triggers at most 10 registry ca
 
 **Cache key design.** Digest-keyed entries are keyed by OCI content digest (SHA-256) where the same digest always means the same bytes regardless of project or landscape, so these never expire. Tag-keyed entries are split by tag type: version tags (e.g. `1.0.0`, `v2.3.1`) follow semver and are never reassigned in practice, so they are held without TTL expiry the same as digest entries. Floating tags (e.g. `latest`, `stable`) can be reassigned and are held with a short configurable TTL to prevent serving stale content after a reassignment.
 
+**Cache and per-project verification policy.** Credentials are not a cache concern: each request resolves its own resolver from `VectorTemplate.Spec.Credentials` at fetch time, and the cache holds parsed `VectorContent` / `ArtifactContent` structs, not auth-bound bytes. The registry enforces access control at the fetch layer independently of the cache.
+
+Signature verification policy is a cache concern. `pkg/ocm/content/reader.go` runs `verifier.Verify` after the registry fetch. If the cache stored the post-verification result, a cache hit for project B would skip verification under B's `VectorVerificationSignatures` / `ArtifactVerificationSignatures` entirely.
+
+Design consideration: **the cache stores pre-verification content** (parsed descriptor structs, before `Verify` is called). Verification runs per-request from the cached bytes. The `cachingVerifier` in `pkg/ocm/crypto/verifier_cache.go` caches per-(descriptor, spec) verification results keyed by signature wire bytes and the full spec fingerprint, so repeated verifications of the same content under the same policy are served from the verifier cache without redoing the crypto. The two layers compose cleanly as the content cache eliminates the OCI round-trip, the verifier cache eliminates the crypto work, and each project's policy is enforced independently on every request.
+
 **Fallback behaviour.** The cache is an optimisation layer, not a hard dependency. All three endpoints fall back to a direct registry call on cache miss, so the system degrades to pre-cache behaviour rather than failing.
 
 **Configuration** via Helm chart values:
