@@ -99,7 +99,7 @@ Independently of the flag, `srcExclude` in `.vitepress/config.mts` lists unfinis
 
 ## AI crawler files
 
-`pnpm build` generates `/llms.txt`, `/llms-full.txt`, and Markdown versions of published pages in `.vitepress/dist`. The `llms.txt` index uses `https://konfidence.cloud` URLs. The plugin shares the `srcExclude` list in `.vitepress/config.mts`, so unfinished pages are omitted from the crawler files as well as the site. Check these generated files when adding or excluding pages; they are not committed to the repository.
+`pnpm build` generates `/llms.txt`, `/llms-full.txt`, and Markdown versions of published pages in `.vitepress/dist`. The `llms.txt` index uses `https://konfidence.cloud` URLs. The plugin shares the `srcExclude` list in `.vitepress/config.mts`, so unfinished pages are omitted from the crawler files as well as the site. Architecture decision records in `src/docs/extend-customize/decisions/` stay on the site but are left out of the crawler files, including new ADRs added to that folder. Links from other pages to ADRs become plain text in the crawler files. Check these generated files when adding or excluding pages; they are not committed to the repository.
 
 ## Support, Feedback, Contributing
 
