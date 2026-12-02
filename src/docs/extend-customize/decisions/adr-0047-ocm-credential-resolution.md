@@ -21,13 +21,25 @@ outline: deep
 
 ADR-0045 established the OCM content layer - the API server now also exposes storage-level OCM data read directly from the OCI registry. It proposed a two-phase delivery plan and described credentials as resolved from a global secret at startup. Both of those decisions required revision before implementation could proceed.
 
+### OCI credential problem
+
+ADR-0045 Option 4 stated: "Registry credentials are resolved from a single global secret at API server startup, not per-project." The `VectorDeployment` controller had the same model. Both have two problems:
+
+**Restart required on credential change.** Credentials resolved once at startup. A credential rotation or a new project pointing to a different registry requires a controller or API server restart. For teams managing multiple projects across different registries this is a significant operational burden.
+
+**No per-project isolation.** A single global secret applies to all projects, violating the multi-tenancy model from ADR-0028 where each project operates in its own namespace with its own resources.
+
+The `VectorTemplateReconciler` already solved this: it calls `ResolverFromCredentials` (`pkg/ocm/credentials`) on every reconcile, building a fresh resolver from `VectorTemplate.Spec.Credentials` in the project namespace. The API server now owning its own OCM client (from the Option 4 decision) makes the same per-request model straightforward for the content layer, so no shared state is needed.
+
+Both the API server and the `VectorDeployment` controller had four startup-time environment variables each - two for the credential secret location and two for comma-separated signature spec names. All eight are removed. Additionally, `setup.go` fetched the `konfidence-system/registry-credentials` Secret at startup and combined it with the environment-variable-selected secret into a single global resolver shared across all reconciles. That lookup is also removed.
+
 ### Caching strategy revision
 
 ADR-0045 originally proposed Options 2+3 (controller-side LRU cache + `VectorCacheWarmer` reconciler) as Phase 1 for the diff use case, with the API server in-process cache (Option 4) as a later Phase 2. The OCI registry is a network dependency outside the cluster where latency is higher and availability is not guaranteed, so **eliminating redundant registry calls is the central engineering concern** - without a cache, every request for the same ref pays a full registry round-trip for identical bytes. The concrete use cases driving the content layer are:
 
 **UI - vector and artifact content inspection.** Users inspect vectors and artifacts that may have no corresponding CR: browsing available versions before deploying, reviewing what a vector contains, drilling into an artifact's task graph and resource list, or comparing two arbitrary vector versions outside of an active promotion. In all these cases the registry is the only source of truth. Without a cache, every page load or view transition triggers a live registry call for data that has not changed. With a two-layer cache design, each distinct ref pays exactly one cold-miss registry call and every subsequent request across refreshes and concurrent users is served from memory. The incoming vector in a promotion diff has no `VectorDeployment` yet (one is only created after promotion executes), so a live registry call is the only way to read it.
 
-**CLI - artifact and vector data inspection.** The CLI commands for these endpoints are not yet implemented but follow naturally from the API surface. The intended commands are:
+**CLI - artifact and vector data inspection.** The CLI commands for these endpoints follow naturally from the API surface:
 
 ```bash
 # inspect the component list and config of a vector
@@ -44,17 +56,7 @@ The singleflight layer is server-side and collapses concurrent in-flight request
 
 The two-phase plan was revised to a single phase: the controller-side pre-warm (Options 2+3) was originally the only way to keep the registry call out of the request path before the API server had its own OCM client. Once Option 4 was adopted, pre-warming only shifts *when* a registry call happens, not whether it happens. The LRU in Option 4 achieves the same result - one registry call per ref, every subsequent request served from memory - without introducing a new reconciler, promoting `VectorOcmPort` to a shared package, or adding an OCM dependency to the controller tier purely to serve the API server's read path. The latency saving from pre-warming a cold-miss (50–200 ms) is imperceptible in a workflow where the `VectorPromotion` has been sitting `Waiting` for human approval for minutes to hours (per ADR-0032).
 
-### OCI credential problem
-
-ADR-0045 Option 4 stated: "Registry credentials are resolved from a single global secret at API server startup, not per-project." The `VectorDeployment` controller had the same model. Both have two problems:
-
-**Restart required on credential change.** Credentials resolved once at startup. A credential rotation or a new project pointing to a different registry requires a controller or API server restart. For teams managing multiple projects across different registries this is a significant operational burden.
-
-**No per-project isolation.** A single global secret applies to all projects, violating the multi-tenancy model from ADR-0028 where each project operates in its own namespace with its own resources.
-
-The `VectorTemplateReconciler` already solved this: it calls `ResolverFromCredentials` (`pkg/ocm/credentials`) on every reconcile, building a fresh resolver from `VectorTemplate.Spec.Credentials` in the project namespace. The API server now owning its own OCM client (from the Option 4 decision) makes the same per-request model straightforward for the content layer - no shared state is needed.
-
-Both the API server and the `VectorDeployment` controller had four startup-time environment variables each - two for the credential secret location and two for comma-separated signature spec names. All eight are removed. Additionally, `setup.go` fetched the `konfidence-system/registry-credentials` Secret at startup and combined it with the environment-variable-selected secret into a single global resolver shared across all reconciles. That lookup is also removed.
+This revision is what ADR-0047 records: the two-phase plan from ADR-0045 collapsed into a single phase, and the credential model changed from global startup-time resolution to per-project per-operation resolution.
 
 ## Considered options
 
@@ -74,7 +76,7 @@ On each API request, list `VectorTemplates` for the project namespace and call `
 
 ### Caching strategy
 
-**Option 4 (ADR-0045) adopted directly - single phase, no controller pre-warm.**
+**[ADR-0045](./adr-0045-ocm-content-layer.md) Option 4 adopted directly - single phase, no controller pre-warm.**
 
 The three content endpoints (`getVectorContentV1`, `getArtifactContentV1`, `getVectorDiffV1`) are already shipped and make live registry calls on every request today. The remaining work is adding a two-layer cache in front of `pkg/ocm/content.Reader` so that each distinct ref pays exactly one registry call: the cold miss pays the round-trip, every subsequent request is served from memory.
 
@@ -84,15 +86,17 @@ The three content endpoints (`getVectorContentV1`, `getArtifactContentV1`, `getV
 2. **Singleflight** - ref not in cache, but another request for the same ref is already in-flight, so block and share that result, no second registry call.
 3. **Registry call** - no in-flight call exists, so fetch from registry, write to LRU, return to all waiters.
 
-A user checking 10 vector deployments repeatedly triggers at most 10 registry calls total - one per distinct ref on first load, regardless of how many times they refresh or how many colleagues view the same data concurrently.
+10 users each checking 10 vector deployments repeatedly triggers at most 10 registry calls total - one per distinct ref on first load, regardless of how many times they refresh or how many users view the same data concurrently.
 
 **Cache key design.** Digest-keyed entries are keyed by OCI content digest (SHA-256) where the same digest always means the same bytes regardless of project or landscape, so these never expire. Tag-keyed entries are split by tag type: version tags (e.g. `1.0.0`, `v2.3.1`) follow semver and are never reassigned in practice, so they are held without TTL expiry the same as digest entries. Floating tags (e.g. `latest`, `stable`) can be reassigned and are held with a short configurable TTL to prevent serving stale content after a reassignment.
 
-**Cache and per-project verification policy.** Credentials are not a cache concern: each request resolves its own resolver from `VectorTemplate.Spec.Credentials` at fetch time, and the cache holds parsed `VectorContent` / `ArtifactContent` structs, not auth-bound bytes. The registry enforces access control at the fetch layer independently of the cache.
+**Cache and per-project credentials.** Credentials are not a cache concern: each request resolves its own `credentials.Resolver` from `VectorTemplate.spec.ocmCryptoConfig` at fetch time. The cache holds parsed `VectorContent` / `ArtifactContent` structs, not auth-bound bytes. The registry enforces access control at the fetch layer independently of the cache.
 
-Signature verification policy is a cache concern. `pkg/ocm/content/reader.go` runs `verifier.Verify` after the registry fetch. If the cache stored the post-verification result, a cache hit for project B would skip verification under B's `VectorVerificationSignatures` / `ArtifactVerificationSignatures` entirely.
+**Cache and per-project verification policy.** Signature verification policy is a cache concern. `pkg/ocm/content/reader.go` runs `verifier.Verify` after the registry fetch. If the cache stored the post-verification result, a cache hit for project B would skip verification under B's `VectorVerificationSignatures` / `ArtifactVerificationSignatures` entirely.
 
-Design consideration: **the cache stores pre-verification content** (parsed descriptor structs, before `Verify` is called). Verification runs per-request from the cached bytes. The `cachingVerifier` in `pkg/ocm/crypto/verifier_cache.go` caches per-(descriptor, spec) verification results keyed by signature wire bytes and the full spec fingerprint, so repeated verifications of the same content under the same policy are served from the verifier cache without redoing the crypto. The two layers compose cleanly as the content cache eliminates the OCI round-trip, the verifier cache eliminates the crypto work, and each project's policy is enforced independently on every request.
+Design: **the cache stores pre-verification content** (parsed descriptor structs, before `Verify` is called). Verification runs per-request from the cached bytes. The `cachingVerifier` in `pkg/ocm/crypto/verifier_cache.go` caches per-(descriptor, spec) verification results keyed by signature wire bytes and the full spec fingerprint, so repeated verifications of the same content under the same policy are served from the verifier cache without redoing the crypto. The two layers compose cleanly: the content cache eliminates the OCI round-trip, the verifier cache eliminates the crypto work, and each project's policy is enforced independently on every request.
+
+**Cache wiring.** `ContentCache` holds only the process-scoped LRU and singleflight state — it has no fetch function and no credentials. It is built once at API server startup from `KONFIDENCE_API_OCM_CACHE_SIZE` and `KONFIDENCE_API_OCM_CACHE_TAG_TTL`. On each content request, `buildOCMReaderForNamespace` builds a fresh `content.Reader` with per-project credentials and verification specs, then wraps it via `ContentCache.WrapReader(inner)`. All requests share the same LRU and singleflight deduplication while each request's inner reader carries that project's own credentials and verification policy.
 
 **Fallback behaviour.** The cache is an optimisation layer, not a hard dependency. All three endpoints fall back to a direct registry call on cache miss, so the system degrades to pre-cache behaviour rather than failing.
 
@@ -100,6 +104,7 @@ Design consideration: **the cache stores pre-verification content** (parsed desc
 
 - `api.ocmCache.size` - LRU capacity (default ~500 entries). An undersized cache increases registry pressure; operators with large vector catalogs should tune this up.
 - `api.ocmCache.tagTTL` - TTL for tag-keyed entries (default 5 minutes). Shorter values increase registry call volume; longer values risk serving stale content after a tag reassignment.
+- `api.ocmCache.maxTTL` - Maximum lifetime of any cache entry regardless of ref type (default 1 hour). When set, digest-pinned and semver entries also expire after this duration. This is the primary mitigation for the credential revocation window described below — set it to the maximum tolerable window between credential revocation and cache eviction.
 
 **API surface.** Three endpoints so the UI never calls the registry directly, never computes diffs, and never coordinates cache state:
 
@@ -115,28 +120,38 @@ Design consideration: **the cache stores pre-verification content** (parsed desc
 
 #### API server
 
-Each content request resolves the project namespace via `resolveProjectNamespace`, lists `VectorTemplates` for that namespace, and passes `VectorTemplate.Spec.Credentials` (from the first result) to `ResolverFromCredentials`. The resulting `credentials.Resolver` is used for that request's OCM client call only and no state is shared between requests. This supersedes the ADR-0045 statement that credentials are resolved from a single global secret at startup.
+Each content request resolves the project namespace via `resolveProjectNamespace`, lists `VectorTemplates` for that namespace, and calls `ResolverFromOCMCryptoConfig` with `VectorTemplate.spec.ocmCryptoConfig` (from the first result) using secrets in the project namespace. A fresh OCI client and `content.Reader` are built and wrapped with the shared `ContentCache`. No credential state is shared between requests. This supersedes the ADR-0045 statement that credentials are resolved from a single global secret at startup.
 
 #### VectorDeployment controller
 
-`Project.Spec` gains three optional fields - `credentials`, `verifyVector`, and `verifyArtifacts`. An `AdapterFactory` function is wired in `setup.go` and called on every reconcile. The factory resolves the owning project by reading the `konfidence.cloud/project` label from the landscape namespace where the `VectorDeployment` lives, fetches the `Project` CR, and calls `ResolverFromCredentials` with `project.Spec.Credentials` using secrets from the project namespace. A fresh OCM client and adapter are built and scoped to that reconcile only.
+`Project.spec` gains an `ocmCryptoConfig` field of type `OCMCryptoConfig`, which consolidates registry credentials, signing keys, vector verification signatures, and artifact verification signatures. A `PerProjectAdapterFunc` is wired in `setup.go` and called on every reconcile via `adapterForReconcile`. The function resolves the owning project by reading the `konfidence.cloud/project` label from the landscape namespace where the `VectorDeployment` lives, fetches the `Project` CR, and calls `ResolverFromOCMCryptoConfig` with `project.spec.ocmCryptoConfig` using secrets from the project namespace. A fresh OCI client and adapter are built and scoped to that reconcile only — the adapter is never stored on the reconciler.
 
 **Credential ownership.** Credentials reference secrets in the project namespace. A credential configured for one project cannot be selected or used for another, due to namespace isolation enforcing this at the Kubernetes level.
 
-**Credential lookup scope.** `VectorTemplate.Spec.Credentials` is the authority for API content reads. `Project.Spec.Credentials` is the authority for controller-side deployment pulls.
+**Credential lookup scope.** `VectorTemplate.spec.ocmCryptoConfig` is the authority for API content reads. `Project.spec.ocmCryptoConfig` is the authority for controller-side deployment pulls.
 
-**Anonymous access.** If `Credentials` is nil or empty, `ResolverFromCredentials` returns an unauthenticated resolver. Public registries work without any secrets.
+**Anonymous access.** If `ocmCryptoConfig` is nil or empty, `ResolverFromOCMCryptoConfig` returns an unauthenticated resolver. Public registries work without any secrets.
 
-**Credential rotation.** Rotated credentials are picked up on the next request or reconcile with no restart required.
+**Credential rotation.** Rotated credentials are picked up on the next request or reconcile with no restart required. The rotation procedure is:
 
-**Signature verification.** Signature specs follow the same per-operation model: read from `Project.Spec.VerifyVector` and `Project.Spec.VerifyArtifacts` for the controller, and from `VectorTemplate.Spec` for the API server. The global signature environment variables are removed.
+1. Update the Secret in the project namespace (e.g. patch the `.dockerconfigjson` or `.ocmconfig` key in place, or swap the Secret referenced by `ocmCryptoConfig.registrySecret`).
+2. No further action is needed. The API server resolves credentials on each request; the controller resolves them on each reconcile. Neither caches the resolved secret value between operations.
+
+**Cache interaction with credential changes.** The content LRU cache holds parsed `VectorContent` / `ArtifactContent` structs, not registry responses. Registry access control is only enforced at fetch time (cache miss). This has two distinct implications:
+
+- **Credential swap (rotation).** No issue. The new credential is used on the next cache miss. Cached content is the same bytes regardless of which credential fetched them.
+- **Credential revocation (access withdrawn).** The cache continues serving already-cached refs to the affected project until those entries expire or are evicted — bypassing the registry's access control decision for that window. For floating tags this window is bounded by `tagTTL` (default 5 minutes). For digest-pinned and semver refs the window is bounded by `maxTTL` (default 1 hour); setting `maxTTL` to zero removes this bound and those entries never expire.
+
+Operators who need a tighter revocation window should lower `maxTTL`. Operators who need immediate effect (e.g. a compromised token) should restart the API server to clear the in-process cache. Cross-replica cache synchronisation and active cache invalidation on credential change are not implemented; re-evaluate if the revocation window becomes a compliance requirement.
+
+**Signature verification.** Verification specs are split: `VectorVerificationSignatures` and `ArtifactVerificationSignatures` are configured independently on `OCMCryptoConfig`. Both the API server and the controller resolve them per-operation from the same struct. The global signature environment variables are removed.
 
 **RBAC.** The `VectorDeployment` controller's `ClusterRole` gains `get` on `namespaces` and `get` on `projects` to support the namespace-to-project lookup. The API server's `ClusterRole` already has `get/list/watch` on `secrets`, so no further changes are required there.
 
 ## Consequences
 
-- `Project.Spec` gains three optional fields (`credentials`, `verifyVector`, `verifyArtifacts`). Operators set these once on the Project and they apply to all `VectorDeployment` reconciles for that project automatically.
+- `Project.spec` gains an `ocmCryptoConfig` field. Operators set this once on the Project and it applies to all `VectorDeployment` reconciles for that project automatically. `VectorTemplate.spec.ocmCryptoConfig` is the equivalent for API content reads.
 - Each content request makes one additional Kubernetes API call to list `VectorTemplates` in the project namespace. This is consistent with how every other handler in the API server operates and does not affect the data-plane latency that the LRU cache addresses.
-- Credential management is unified at the project boundary: `Project.Spec.Credentials` controls all controller-side registry access for that project; `VectorTemplate.Spec.Credentials` controls API content reads. No credential data is carried through the promotion pipeline.
+- Credential management is unified at the project boundary: `Project.spec.ocmCryptoConfig` controls all controller-side registry access for that project; `VectorTemplate.spec.ocmCryptoConfig` controls API content reads. No credential data is carried through the promotion pipeline.
 - The OCI registry is a failure mode for the three content endpoints. Prior to this change, registry unavailability only affected the controller write path (artifact downloads, promotions). All other API endpoints serve Kubernetes CR state only and are unaffected by registry unavailability. Operators must be informed through release notes and Helm chart documentation.
 - Cache entries are in-memory only and lost on API server restart. The first request after restart for any given ref pays the registry round-trip cost. This is acceptable as the cache is a latency optimisation and not a reliability mechanism.
