@@ -49,6 +49,19 @@ jobs:
         with:
           path: .vitepress/dist
 
+  ci-gate:
+    name: Docs CI Gate
+    needs: [reuse-lint, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require build, Mermaid tests, and REUSE validation
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          REUSE_RESULT: ${{ needs.reuse-lint.result }}
+        run: |
+          test "$BUILD_RESULT" = success && test "$REUSE_RESULT" = success
+
   # Deployment job
   deploy:
     permissions:

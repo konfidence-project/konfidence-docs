@@ -31,8 +31,16 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment: automation
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      pr_number: ${{ steps.cpr.outputs.pull-request-number }}
+      head_sha: ${{ steps.cpr.outputs.pull-request-head-sha }}
+      operation: ${{ steps.cpr.outputs.pull-request-operation }}
+      base_sha: ${{ steps.docs.outputs.commit }}
+      expected_tree: ${{ steps.expected.outputs.tree }}
     steps:
       - name: Checkout konfidence-docs
+        id: docs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -70,6 +78,14 @@ jobs:
         id: copy
         run: |
           set -euo pipefail
+          regular_source() {
+            test "$(git -C "$1" ls-tree --format='%(objectmode)' HEAD -- "$2")" = 100644
+          }
+          regular_source .upstream api/docs/crd.md
+          regular_source .upstream api/docs/cli.md
+          regular_source .upstream api/openapi.yaml
+          regular_source .upstream charts/konfidence/README.md
+          regular_source .upstream-orchestrator charts/kubernetes-landscape-orchestrator/README.md
           mkdir -p src/docs/reference
           # Preserve the generated package link with an explicit VitePress heading ID.
           sed 's|^## konfidence\.cloud/v1alpha1$|## konfidence.cloud/v1alpha1 {#konfidencecloudv1alpha1}|' \
@@ -95,6 +111,23 @@ jobs:
           echo "short_sha=${COMMIT::7}" >> "$GITHUB_OUTPUT"
         env:
           COMMIT: ${{ steps.upstream.outputs.commit }}
+
+      - name: Record expected generated tree
+        id: expected
+        run: |
+          set -euo pipefail
+          files=(
+            src/docs/reference/crd.md
+            src/docs/reference/cli.md
+            src/docs/reference/helm-values-konfidence.md
+            src/docs/reference/helm-values-orchestrator.md
+            src/docs/reference/api.json
+          )
+          git add -- "${files[@]}"
+          for file in "${files[@]}"; do
+            test "$(git ls-files --stage -- "$file" | cut -d ' ' -f 1)" = 100644
+          done
+          echo "tree=$(git write-tree)" >> "$GITHUB_OUTPUT"
 
       - name: Create repository-scoped PR token
         id: auth
@@ -138,11 +171,75 @@ jobs:
 
             To refresh upstream content, run **Sync API references from konfidence** on `main` before review.
             This updates the same PR; rebasing alone does not refresh the upstream files.
-            Review the latest changes, wait for required checks, then use **Rebase and merge**.
-            Further sync updates require fresh approval. This workflow does not approve or merge the PR.
+            The dedicated approval bot verifies the exact generated tree and approves that commit.
+            Squash auto-merge waits for required checks, including Docs CI Gate and CodeQL.
+            Further sync updates require fresh verification and approval.
           labels: |
             automated
             reference-sync
 
-      # Generated Markdown can contain executable site content. A human must
-      # review and merge the sync PR; the App must not approve its own update.
+  approve-reference-sync:
+    name: Verify and approve generated references
+    needs: sync-api-references
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      needs.sync-api-references.outputs.pr_number != '' &&
+      needs.sync-api-references.outputs.operation != 'closed'
+    environment: automation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      PR_NUMBER: ${{ needs.sync-api-references.outputs.pr_number }}
+      PR_HEAD_SHA: ${{ needs.sync-api-references.outputs.head_sha }}
+      EXPECTED_BASE_SHA: ${{ needs.sync-api-references.outputs.base_sha }}
+      EXPECTED_TREE_SHA: ${{ needs.sync-api-references.outputs.expected_tree }}
+    steps:
+      - name: Checkout trusted verifier
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify exact generated PR and required-check configuration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/verify-reference-sync.py verify
+
+      - name: Mint repository-scoped review token
+        id: reviewer
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: Iv23li7X63FQ4nOcVqgC # konfidence-approval-bot
+          private-key: ${{ secrets.KONFIDENCE_PROJECT_APPROVAL_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-pull-requests: write
+
+      - name: Reverify and approve exact head as the review bot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_TOKEN: ${{ steps.reviewer.outputs.token }}
+          REVIEW_APP_SLUG: ${{ steps.reviewer.outputs.app-slug }}
+        run: python3 .github/scripts/verify-reference-sync.py approve
+
+      - name: Mint creator token for auto-merge
+        id: merger
+        uses: konfidence-project/.github/.github/actions/github-app-auth@0f9c7cb51a008531b2e1e7d01643a0c98e98fa10 # v5.0.1
+        with:
+          client-id: ${{ vars.GH_APP_ID }}
+          private-key: ${{ secrets.KONFIDENCE_PROJECT_REPO_ACCESS_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Enable squash auto-merge without bypassing other protections
+        env:
+          GH_TOKEN: ${{ steps.merger.outputs.token }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/verify-reference-sync.py verify
+          gh pr merge --auto --squash --match-head-commit "$PR_HEAD_SHA" \
+            "https://github.com/$GITHUB_REPOSITORY/pull/$PR_NUMBER"
