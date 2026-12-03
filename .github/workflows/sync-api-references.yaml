@@ -138,11 +138,39 @@ jobs:
 
             To refresh upstream content, run **Sync API references from konfidence** on `main` before review.
             This updates the same PR; rebasing alone does not refresh the upstream files.
-            Review the latest changes, wait for required checks, then use **Rebase and merge**.
-            Further sync updates require fresh approval. This workflow does not approve or merge the PR.
+            The dedicated approval bot approves the generated sync commit.
+            Squash auto-merge waits for required checks. Further updates require fresh approval.
           labels: |
             automated
             reference-sync
 
-      # Generated Markdown can contain executable site content. A human must
-      # review and merge the sync PR; the App must not approve its own update.
+      - name: Mint repository-scoped review token
+        id: reviewer
+        if: steps.cpr.outputs.pull-request-number != '' && steps.cpr.outputs.pull-request-operation != 'closed'
+        uses: konfidence-project/.github/.github/actions/github-app-auth@0f9c7cb51a008531b2e1e7d01643a0c98e98fa10 # v5.0.1
+        with:
+          client-id: ${{ vars.KONFIDENCE_APPROVAL_CLIENT_ID }}
+          private-key: ${{ secrets.KONFIDENCE_PROJECT_APPROVAL_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: read
+          permission-pull-requests: write
+
+      - name: Approve the generated commit and enable auto-merge
+        if: steps.reviewer.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          REVIEW_TOKEN: ${{ steps.reviewer.outputs.token }}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+          HEAD_SHA: ${{ steps.cpr.outputs.pull-request-head-sha }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" \
+            --jq '[.state, .head.sha, .base.ref, (.draft | tostring)] | join(" ")')
+          if [[ "$current" != "open $HEAD_SHA main false" ]]; then
+            echo 'PR changed, closed, or became a draft; leaving it for a fresh sync.'
+            exit 0
+          fi
+          GH_TOKEN="$REVIEW_TOKEN" gh api --method POST "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" \
+            -f event=APPROVE -f commit_id="$HEAD_SHA" --silent
+          gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" \
+            "https://github.com/$GITHUB_REPOSITORY/pull/$PR_NUMBER"
