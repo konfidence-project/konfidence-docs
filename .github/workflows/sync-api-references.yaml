@@ -98,7 +98,7 @@ jobs:
 
       - name: Create repository-scoped PR token
         id: auth
-        uses: konfidence-project/.github/.github/actions/github-app-auth@0f9c7cb51a008531b2e1e7d01643a0c98e98fa10 # v5.0.1
+        uses: konfidence-project/.github/.github/actions/github-app-auth@3c95242f113e1c3a35c067a69ab55506ebc8a11d # PR #124
         with:
           client-id: ${{ vars.GH_APP_ID }}
           private-key: ${{ secrets.KONFIDENCE_PROJECT_REPO_ACCESS_PRIVATE_KEY }}
@@ -147,12 +147,12 @@ jobs:
       - name: Mint repository-scoped review token
         id: reviewer
         if: steps.cpr.outputs.pull-request-number != '' && steps.cpr.outputs.pull-request-operation != 'closed'
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        uses: konfidence-project/.github/.github/actions/github-app-auth@3c95242f113e1c3a35c067a69ab55506ebc8a11d # PR #124
         with:
           client-id: Iv23li7X63FQ4nOcVqgC # konfidence-approval-bot
           private-key: ${{ secrets.KONFIDENCE_PROJECT_APPROVAL_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
           repositories: ${{ github.event.repository.name }}
+          permission-contents: read
           permission-pull-requests: write
 
       - name: Approve the generated commit and enable auto-merge
