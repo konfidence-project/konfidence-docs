@@ -149,7 +149,7 @@ jobs:
         if: steps.cpr.outputs.pull-request-number != '' && steps.cpr.outputs.pull-request-operation != 'closed'
         uses: konfidence-project/.github/.github/actions/github-app-auth@0f9c7cb51a008531b2e1e7d01643a0c98e98fa10 # v5.0.1
         with:
-          client-id: Iv23li7X63FQ4nOcVqgC # konfidence-approval-bot
+          client-id: ${{ vars.KONFIDENCE_APPROVAL_CLIENT_ID }}
           private-key: ${{ secrets.KONFIDENCE_PROJECT_APPROVAL_PRIVATE_KEY }}
           repositories: ${{ github.event.repository.name }}
           permission-contents: read
