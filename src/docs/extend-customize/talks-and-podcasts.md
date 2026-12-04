@@ -18,7 +18,7 @@ Explore Konfidence through conversations with the people building it.
 
 **The Open Source Way · October 28, 2026 · 22 minutes**
 
-SAP engineers Max Stark and Armin Kramer join host Karsten Hohage to discuss why the team built Konfidence. The conversation covers coordinating microservice deployments, using vectors to describe application versions, and the project's move to open source.
+SAP engineers discuss why the team built Konfidence. The conversation covers coordinating microservice deployments, using vectors to describe application versions, and the project's move to open source.
 
 <SpotifyEpisode
   episode-id="6uaF8H5L9LZJ8ebM3roDsS"

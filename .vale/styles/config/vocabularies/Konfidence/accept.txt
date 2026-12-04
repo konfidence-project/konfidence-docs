@@ -3,7 +3,6 @@ ADRs
 AI
 API
 APIs
-Armin Kramer
 ArtifactDeployment
 Bun
 CI
@@ -33,7 +32,6 @@ Homebrew
 Huma
 Istio
 KCP
-Karsten Hohage
 Konfidence
 Kubernetes
 Kustomize
