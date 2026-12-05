@@ -1,5 +1,7 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { defineConfig } from "vitepress";
+import llmstxt from "vitepress-plugin-llms";
 import { MermaidMarkdown, MermaidPlugin } from "vitepress-plugin-mermaid";
 
 // ADR pages are numbered by id; the sidebar lists them from their
@@ -22,6 +24,45 @@ const adrItems = readdirSync(adrDir)
 // KONFIDENCE_PRERELEASE=false to hide them
 const prerelease = process.env.KONFIDENCE_PRERELEASE !== "false";
 
+// Keep the LLM outputs in sync with the pages omitted from the public site.
+const excludedPages = [
+  "docs/overview.md",
+  "docs/getting-started/create-vector.md",
+  "docs/develop-integrate/observe-improve/paved-road.md",
+  "docs/develop-integrate/run-migrations.md",
+  "docs/extend-customize/create-deployer.md",
+  "docs/reference/deployer-specification.md",
+  "docs/reference/releases.md",
+];
+
+// Architecture decision records are internal design history, not product
+// documentation. They stay on the site but are left out of the LLM outputs.
+// The glob covers the whole ADR directory (records and decision log), so new
+// ADRs are excluded automatically. Patterns are relative to srcDir.
+const llmsExcludedPages = [`${adrDir.replace(/^src\//, "")}/**`];
+
+// Other pages link to ADRs. The LLM outputs have no Markdown copies of the
+// ADRs, so turn site-internal links to them into plain text after the build.
+// Relative links (../../extend-customize/decisions/...) are matched by the
+// directory name, which is unique under src/. External URLs stay untouched.
+const adrSegment = adrDir.split("/").pop();
+const adrLink = new RegExp(
+  String.raw`\[([^\]]*)\]\((?:https://konfidence\.cloud)?(?:[^)\s:]*/)?` +
+    adrSegment +
+    String.raw`(?:[/#][^)\s]*)?\)`,
+  "g",
+);
+function stripAdrLinks(outDir: string) {
+  const files = readdirSync(outDir, { recursive: true, encoding: "utf8" });
+  for (const file of files) {
+    if (!/(^|\/)llms(-full)?\.txt$|\.md$/.test(file)) continue;
+    const path = join(outDir, file);
+    const src = readFileSync(path, "utf8");
+    const out = src.replace(adrLink, "$1");
+    if (out !== src) writeFileSync(path, out);
+  }
+}
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   srcDir: "./src",
@@ -34,7 +75,13 @@ export default defineConfig({
   // reachable only while the reader runs the guide, so skip them in the check.
   ignoreDeadLinks: [/^https?:\/\/localhost(:\d+)?/],
   vite: {
-    plugins: [MermaidPlugin({ securityLevel: "strict" })],
+    plugins: [
+      MermaidPlugin({ securityLevel: "strict" }),
+      llmstxt({
+        domain: "https://konfidence.cloud",
+        ignoreFiles: [...excludedPages, ...llmsExcludedPages],
+      }),
+    ],
     // Bundle Mermaid's CommonJS dependencies for the browser. The withMermaid
     // helper looks for them at the project root, where pnpm does not expose them.
     optimizeDeps: {
@@ -66,15 +113,10 @@ export default defineConfig({
   description: "Public Documentation for Project Konfidence",
   // pages for features that are not part of the initial release; recoverable
   // from git history / re-enabled by removing them here (issue #814)
-  srcExclude: [
-    "docs/overview.md",
-    "docs/getting-started/create-vector.md",
-    "docs/develop-integrate/observe-improve/paved-road.md",
-    "docs/develop-integrate/run-migrations.md",
-    "docs/extend-customize/create-deployer.md",
-    "docs/reference/deployer-specification.md",
-    "docs/reference/releases.md",
-  ],
+  srcExclude: excludedPages,
+  buildEnd(siteConfig) {
+    stripAdrLinks(siteConfig.outDir);
+  },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
 

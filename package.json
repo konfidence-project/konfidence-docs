@@ -31,6 +31,7 @@
     "mermaid": "^11.17.2",
     "vitepress": "2.0.0-alpha.21",
     "vitepress-openapi": "^0.2.21",
+    "vitepress-plugin-llms": "^1.15.0",
     "vitepress-plugin-mermaid": "2.0.17"
   },
   "engines": {
