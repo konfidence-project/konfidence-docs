@@ -13,7 +13,7 @@ Konfidence includes the configuration in the vector, so the vector ID uniquely d
 
 Before you begin, make sure you meet these requirements:
 
-- You know which path builds your vectors. See [Build vectors](../observe-improve/build-vectors.md).
+- You know which path builds your vectors. See [Assemble vectors](../observe-improve/build-vectors.md).
 - For the template path: a `VectorTemplate` for the vector that receives the configuration.
 - For the manual path: the vector's component constructor file and the `kden` CLI.
 

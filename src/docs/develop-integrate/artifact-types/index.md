@@ -28,7 +28,7 @@ Before deploying, confirm that the [landscape](../../reference/glossary.md#lands
 The [deployment model](../../core-concepts/deployment-model.md) explains how artifacts, deployers, and targets connect.
 Operators set up targets by following [Configure deployment targets for a landscape](../../deploy-operate/manage-delivery/deployment-targets.md).
 
-To add a deployment method or a target platform, see [Extend and customize](../../extend-customize/index.md).
+To contribute a deployment method or support for another target platform, start with the [Community contribution guidelines](../../extend-customize/code-of-conduct.md).
 
 ## Choose whether vectors share one instance of your artifact
 

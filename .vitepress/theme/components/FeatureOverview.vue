@@ -165,8 +165,8 @@ import {
         <p>Run the quickstart or explore the documentation to understand the delivery model.</p>
       </div>
       <div class="cta-actions">
-        <a href="/docs/getting-started/quickstart" class="cta-button cta-button--primary">
-          Explore Konfidence
+        <a href="/docs/" class="cta-button cta-button--primary">
+          Browse documentation
           <ArrowRight aria-hidden="true" />
         </a>
       </div>

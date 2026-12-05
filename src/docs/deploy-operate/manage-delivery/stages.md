@@ -1,12 +1,12 @@
 ---
-title: Create a stage
+title: Create a stage and deploy a vector
 description: Create a delivery checkpoint, select its desired vector, and inspect its active version.
 outline: [2, 3]
 editLink: true
 lastUpdated: true
 ---
 
-# Create a stage {#manage-stages}
+# Create a stage and deploy a vector {#manage-stages}
 
 Create a [stage](../../reference/glossary.md#stage) to select the [vector](../../reference/glossary.md#vector) Konfidence should deliver for a checkpoint. Stages are created in a [landscape](../../reference/glossary.md#landscape) namespace and use the [deployment targets](../../reference/glossary.md#deployment-target) configured there.
 

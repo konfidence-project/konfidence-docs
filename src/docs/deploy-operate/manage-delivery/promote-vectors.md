@@ -17,7 +17,7 @@ Use the setup sections to configure sources, target stages, and retention throug
 ## Prerequisites
 
 - A [project](../control-access/projects.md) with a [landscape](./landscapes.md) and a target [stage](./stages.md).
-- A source: either a `VectorTemplate` that assembles vectors, as described in [Build vectors](../../develop-integrate/observe-improve/build-vectors.md), or another `Stage` resource.
+- A source: either a `VectorTemplate` that assembles vectors, as described in [Assemble vectors](../../develop-integrate/observe-improve/build-vectors.md), or another `Stage` resource.
 - For setup: `kubectl` access with Kubernetes permission to create and read `VectorPromotionConfig` resources in the project namespace `kden-p-<PROJECT>`.
 - For the Kubernetes inspection commands: permission to read promotions and `Landscape` resources in the project namespace, and `Stage` and rollout resources in the landscape namespace.
 - For approvals: `kden` installed and configured for the Konfidence API, and the `pm` or `admin` role in the project. Use `kden project list` to check project visibility; [project role bindings](../control-access/access-control.md) determine the granted role.
