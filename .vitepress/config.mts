@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig, type DefaultTheme } from "vitepress";
+import { defineConfigWithTheme, type DefaultTheme } from "vitepress";
 import { MermaidMarkdown, MermaidPlugin } from "vitepress-plugin-mermaid";
 import { communitySidebar } from "./community.mts";
 
@@ -71,7 +71,13 @@ for (const { version } of versions) {
 const prerelease = process.env.KONFIDENCE_PRERELEASE !== "false";
 
 // https://vitepress.dev/reference/site-config
-export default defineConfig({
+// the custom theme keys the version components read
+type ThemeConfig = DefaultTheme.Config & {
+  versions: typeof versions;
+  versionPages: typeof versionPages;
+};
+
+export default defineConfigWithTheme<ThemeConfig>({
   srcDir: "./src",
   markdown: {
     config(md) {
