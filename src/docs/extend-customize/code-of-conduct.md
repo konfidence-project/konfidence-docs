@@ -1,6 +1,6 @@
 ---
-title: "Code of Conduct"
-description: "Code of Conduct for the Konfidence project community"
+title: "Contributing"
+description: "Guidelines for contributing code and documentation to Konfidence."
 ---
 
 <!--@include: ../../../CONTRIBUTING.md-->
