@@ -12,7 +12,7 @@ import { linkArguments, shellArguments } from "../scripts/check-links.mjs";
 const execute = promisify(execFile);
 
 async function fixture(t, html) {
-  // Exercise both URL encoding and the quoting used by the official GitHub action.
+  // Exercise URL encoding and argument handling for unusual filesystem paths.
   const root = await mkdtemp(path.join(tmpdir(), "konfidence lychee's "));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(path.join(root, "section"));
@@ -152,9 +152,17 @@ test("a malformed configuration fails separately from link findings", async (t) 
   assert.match(result.stderr, /config|TOML|parse/i);
 });
 
-test("the GitHub action argument string preserves paths containing spaces and apostrophes", async (t) => {
+test("the GitHub action argument string quotes shell metacharacters literally", () => {
+  assert.equal(shellArguments([]), "");
+  assert.equal(
+    shellArguments(["", "a path", "lychee's", "$(id); `id` & | < > *", "first\nsecond"]),
+    "'' 'a path' 'lychee'\\''s' '$(id); `id` & | < > *' 'first\nsecond'"
+  );
+});
+
+test("Lychee arguments preserve paths containing spaces and apostrophes", async (t) => {
   const root = await fixture(t, '<a href="guide.html#custom-anchor">Guide</a>');
-  const result = await command("bash", ["-c", `lychee ${shellArguments(linkArguments("internal", root))}`], root);
+  const result = await check(root);
   assert.equal(result.code, 0, result.stderr);
 });
 

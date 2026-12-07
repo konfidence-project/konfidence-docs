@@ -15,6 +15,17 @@ There are some important things to know:
 
 Contributors will be asked to accept a DCO before they submit their first pull request to this project. This happens automatically during the submission process. SAP uses [the standard DCO text of the Linux Foundation](https://developercertificate.org/).
 
+## Signing commits
+
+GitHub supports commit signing with GPG, SSH, and S/MIME. Follow the official GitHub instructions in this order, selecting your signing method and operating system where available:
+
+1. **Choose a signing method and prepare your key.** Start with [About commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification) and follow the setup links for GPG, SSH, or S/MIME. For GPG, see [Generating a new GPG key](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key). Reuse a suitable existing key or create a new one; S/MIME requires an X.509 certificate.
+2. **Register your key if needed.** Add your GPG public key or SSH signing key to your GitHub account using the instructions for your chosen method. S/MIME does not require uploading a public key to GitHub. Keep private keys and passphrases secret.
+3. **Configure Git.** Follow [Telling Git about your signing key](https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key) for your chosen method, including its email and identity requirements. See [Setting your commit email address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) to check or change the address Git uses. Optionally, enable commit signing by default as described in the signing key instructions.
+4. **Sign and push a commit.** Follow [Signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits). Use `git commit -S -m "<commit-message>"`, then push your branch and check for the **Verified** badge on GitHub.
+
+Commit signing is separate from accepting the DCO above; one does not replace the other.
+
 ## Contributing with generative AI
 
 Generative AI can support both code and documentation contributions. Contributors remain responsible for everything they submit, regardless of whether an AI tool helped create it.

@@ -146,7 +146,10 @@ test("comment content escapes Markdown, mentions, and unusual filenames", async 
   fixture.annotations[1] = [annotation("Vale", "<script>@everyone | [click](javascript:alert(1))\nnew row", "docs/a file).md")];
   await fixture.run("Vale");
   const body = visible(fixture.comments[0]);
-  assert.doesNotMatch(body, /<script>|@everyone|\[click\]/);
+  for (const literal of ["<script>", "@everyone", "[click]"]) {
+    assert.equal(body.includes(literal), false, `Unescaped content: ${literal}`);
+  }
+  assert.ok(body.includes("&#60;script&#62;&#64;everyone"));
   assert.match(body, /docs\/a%20file%29\.md#L9/);
 });
 

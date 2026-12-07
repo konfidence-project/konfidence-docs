@@ -1,15 +1,16 @@
 ---
-title: Extend & Customize
-description: Contribute to Konfidence. Contribution guidelines, documentation style guide, and templates for open-source contributors.
+title: Community
+description: Hear from the people building Konfidence and find resources for contributing code and documentation.
 outline: deep
 editLink: true
 lastUpdated: true
 ---
 
-# Extend & Customize
+# Community
 
-Extend Konfidence or contribute to the project through development and documentation.
+Hear from the people building Konfidence or contribute through development and documentation.
 
+- [Talks and podcasts](./talks-and-podcasts.md)
 - [Contributing](./code-of-conduct.md)
 - [Local development](./local-development.md)
 - [Style guide](./styleguide.md)
