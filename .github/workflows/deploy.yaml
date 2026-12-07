@@ -1,4 +1,3 @@
-
 name: Build and deploy VitePress site to Pages
 
 on:
@@ -39,8 +38,11 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Test Mermaid rendering
-        run: pnpm test:mermaid
+      - name: Check formatting, lint, and types
+        run: pnpm fmt:check && pnpm lint && pnpm check
+      # every test except the link tests, which need lychee and run in lychee.yaml
+      - name: Test the tooling
+        run: pnpm test:unit
       - name: Build with VitePress
         run: pnpm build
       - name: Upload artifact

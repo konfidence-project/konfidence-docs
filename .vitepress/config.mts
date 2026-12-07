@@ -34,10 +34,7 @@ export default defineConfig({
   },
   head: [
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
-    [
-      "link",
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
-    ],
+    ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
     [
       "link",
       {
@@ -82,9 +79,7 @@ export default defineConfig({
       },
     ],
 
-    socialLinks: [
-      { icon: "github", link: "https://github.com/konfidence-project" },
-    ],
+    socialLinks: [{ icon: "github", link: "https://github.com/konfidence-project" }],
 
     // Sidebar navigation
     sidebar: {
@@ -165,44 +160,44 @@ export default defineConfig({
               link: "/docs/develop-integrate/observe-improve/build-vectors",
             },
             {
-                text: "Advanced features",
-                link: "/docs/develop-integrate/advanced-features/",
-                items: [
+              text: "Advanced features",
+              link: "/docs/develop-integrate/advanced-features/",
+              items: [
+                {
+                  text: "Read feature flags in your application",
+                  link: "/docs/develop-integrate/advanced-features/feature-flags",
+                },
+                {
+                  text: "Expose a Service through stage ingress",
+                  link: "/docs/develop-integrate/advanced-features/expose-service",
+                },
+                {
+                  text: "Configure signing and verification",
+                  link: "/docs/develop-integrate/advanced-features/configure-signing-and-verification",
+                },
+                {
+                  text: "Vector Data / Configuration",
+                  collapsed: true,
+                  items: [
                     {
-                        text: "Read feature flags in your application",
-                        link: "/docs/develop-integrate/advanced-features/feature-flags",
+                      text: "Overview",
+                      link: "/docs/develop-integrate/vector-data/overview",
                     },
                     {
-                        text: "Expose a Service through stage ingress",
-                        link: "/docs/develop-integrate/advanced-features/expose-service",
+                      text: "Add configuration to a vector",
+                      link: "/docs/develop-integrate/vector-data/vector-configuration",
                     },
                     {
-                        text: "Configure signing and verification",
-                        link: "/docs/develop-integrate/advanced-features/configure-signing-and-verification",
+                      text: "Add deployment results to an artifact",
+                      link: "/docs/develop-integrate/vector-data/deployment-results",
                     },
                     {
-                        text: "Vector Data / Configuration",
-                        collapsed: true,
-                        items: [
-                            {
-                                text: "Overview",
-                                link: "/docs/develop-integrate/vector-data/overview",
-                            },
-                            {
-                                text: "Add configuration to a vector",
-                                link: "/docs/develop-integrate/vector-data/vector-configuration",
-                            },
-                            {
-                                text: "Add deployment results to an artifact",
-                                link: "/docs/develop-integrate/vector-data/deployment-results",
-                            },
-                            {
-                                text: "Access vector data in your application",
-                                link: "/docs/develop-integrate/vector-data/access-vector-data",
-                            },
-                        ],
+                      text: "Access vector data in your application",
+                      link: "/docs/develop-integrate/vector-data/access-vector-data",
                     },
-                ],
+                  ],
+                },
+              ],
             },
           ],
         },
@@ -356,8 +351,7 @@ export default defineConfig({
 
     // Edit link configuration
     editLink: {
-      pattern:
-        "https://github.com/konfidence-project/konfidence-docs/edit/main/src/:path",
+      pattern: "https://github.com/konfidence-project/konfidence-docs/edit/main/src/:path",
       text: "Edit this page on GitHub",
     },
 
