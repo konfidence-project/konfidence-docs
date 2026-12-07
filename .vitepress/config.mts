@@ -1,13 +1,83 @@
-import { defineConfig } from "vitepress";
-import { communitySidebar } from "./community.mts";
+import { readdirSync, readFileSync } from "node:fs";
+import { sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfigWithTheme, type DefaultTheme } from "vitepress";
 import { MermaidMarkdown, MermaidPlugin } from "vitepress-plugin-mermaid";
+import { communitySidebar } from "./community.mts";
 
-// pre-release mode: shows the banner and pre-alpha badge; build with
+// released versions, newest first; written by `pnpm docs:version`.
+// src/docs is the development version, src/<version>/docs the snapshots
+const versions: { version: string; konfidence: string; klo: string }[] = JSON.parse(
+  readFileSync("versions.json", "utf8"),
+);
+const docsBase = versions.length ? `/${versions[0].version}/docs` : "/docs";
+const quickstart = (base: string) => `${base}/getting-started/quickstart`;
+
+// pages for features that are not part of the initial release; recoverable
+// from git history / re-enabled by removing them here (issue #814)
+const srcExclude = [
+  "docs/overview.md",
+  "docs/getting-started/create-vector.md",
+  "docs/develop-integrate/observe-improve/paved-road.md",
+  "docs/develop-integrate/run-migrations.md",
+  "docs/extend-customize/create-deployer.md",
+  "docs/reference/deployer-specification.md",
+  "docs/reference/releases.md",
+];
+
+// the pages of every version, keyed "" for development, so the version menu
+// can open the same page in another version. Snapshots never contain the
+// excluded pages or the unversioned ADRs
+const listPages = (dir: string) =>
+  readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .map((file) => file.split(sep).join("/"))
+    .filter((page) => page.endsWith(".md") && !page.startsWith("extend-customize/decisions/"));
+const versionPages: Record<string, string[]> = {
+  "": listPages("src/docs").filter((page) => !srcExclude.includes(`docs/${page}`)),
+};
+for (const { version } of versions) versionPages[version] = listPages(`src/${version}/docs`);
+
+// every version carries its own sidebar.json so old versions keep their
+// structure. ADRs stay unversioned, so their links keep pointing at /docs/
+const versionLinks = (
+  items: DefaultTheme.SidebarItem[],
+  version: string,
+): DefaultTheme.SidebarItem[] =>
+  items.map(({ link, items: children, ...item }) => ({
+    ...item,
+    ...(link && {
+      link: /^\/docs\/extend-customize\/decisions(\/|$)/.test(link)
+        ? link
+        : link.replace(/^\/docs\//, `/${version}/docs/`),
+    }),
+    ...(children && { items: versionLinks(children, version) }),
+  }));
+
+const readSidebar = (path: string): DefaultTheme.SidebarItem[] =>
+  JSON.parse(readFileSync(path, "utf8"));
+const sidebar: DefaultTheme.SidebarMulti = {
+  "/docs/extend-customize/": communitySidebar,
+  "/docs/": readSidebar("src/docs/sidebar.json"),
+};
+for (const { version } of versions) {
+  sidebar[`/${version}/docs/`] = versionLinks(
+    readSidebar(`src/${version}/docs/sidebar.json`),
+    version,
+  );
+}
+
+// pre-release mode: shows the pre-release banner; build with
 // KONFIDENCE_PRERELEASE=false to hide them
 const prerelease = process.env.KONFIDENCE_PRERELEASE !== "false";
 
 // https://vitepress.dev/reference/site-config
-export default defineConfig({
+// the custom theme keys the version components read
+type ThemeConfig = DefaultTheme.Config & {
+  versions: typeof versions;
+  versionPages: typeof versionPages;
+};
+
+export default defineConfigWithTheme<ThemeConfig>({
   srcDir: "./src",
   markdown: {
     config(md) {
@@ -28,6 +98,17 @@ export default defineConfig({
     ssr: {
       noExternal: ["vitepress-openapi"],
     },
+    resolve: {
+      // the nav bar title also holds the version switcher, see NavBarTitle.vue
+      alias: [
+        {
+          find: /^.*\/VPNavBarTitle\.vue$/,
+          replacement: fileURLToPath(
+            new URL("./theme/components/NavBarTitle.vue", import.meta.url),
+          ),
+        },
+      ],
+    },
     define: {
       __PRERELEASE__: JSON.stringify(prerelease),
     },
@@ -45,17 +126,7 @@ export default defineConfig({
   ],
   title: "Konfidence",
   description: "Public Documentation for Project Konfidence",
-  // pages for features that are not part of the initial release; recoverable
-  // from git history / re-enabled by removing them here (issue #814)
-  srcExclude: [
-    "docs/overview.md",
-    "docs/getting-started/create-vector.md",
-    "docs/develop-integrate/observe-improve/paved-road.md",
-    "docs/develop-integrate/run-migrations.md",
-    "docs/extend-customize/create-deployer.md",
-    "docs/reference/deployer-specification.md",
-    "docs/reference/releases.md",
-  ],
+  srcExclude,
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
 
@@ -69,8 +140,8 @@ export default defineConfig({
     nav: [
       {
         text: "Docs",
-        link: "/docs/getting-started/quickstart",
-        activeMatch: "^/docs/(?!extend-customize(?:/|$))",
+        link: quickstart(docsBase),
+        activeMatch: "^/(\\d+\\.\\d+/)?docs/(?!extend-customize(?:/|$))",
       },
       {
         text: "Community",
@@ -79,275 +150,14 @@ export default defineConfig({
       },
     ],
 
+    // the version banner and menu read these from the theme
+    versions,
+    versionPages,
+
     socialLinks: [{ icon: "github", link: "https://github.com/konfidence-project" }],
 
-    // Sidebar navigation
-    sidebar: {
-      "/docs/extend-customize/": communitySidebar,
-      "/docs/": [
-        {
-          text: "Getting started",
-          collapsed: false,
-          items: [
-            {
-              text: "Quickstart",
-              link: "/docs/getting-started/quickstart",
-            },
-            {
-              text: "Deliver an application",
-              link: "/docs/getting-started/deliver-an-application",
-            },
-            {
-              text: "Install the kden CLI",
-              link: "/docs/getting-started/install-cli",
-            },
-          ],
-        },
-        {
-          text: "Core concepts",
-          collapsed: true,
-          items: [
-            {
-              text: "Artifacts and vectors",
-              link: "/docs/core-concepts/vectors-and-artifacts",
-            },
-            {
-              text: "Landscapes and stages",
-              link: "/docs/core-concepts/landscapes-and-stages",
-            },
-            {
-              text: "Deployment model",
-              link: "/docs/core-concepts/deployment-model",
-            },
-            {
-              text: "Promotions and delivery flow",
-              link: "/docs/core-concepts/delivery-flow",
-            },
-          ],
-        },
-        {
-          text: "Develop & Integrate",
-          collapsed: true,
-          items: [
-            {
-              text: "Your application in Konfidence",
-              link: "/docs/develop-integrate/prepare-your-application",
-            },
-            {
-              text: "Artifacts",
-              link: "/docs/develop-integrate/artifact-types/",
-              items: [
-                {
-                  text: "Types of artifacts",
-                  link: "/docs/develop-integrate/artifact-types/",
-                },
-                {
-                  text: "Kustomize",
-                  link: "/docs/develop-integrate/artifact-types/kustomize",
-                },
-                {
-                  text: "Helm",
-                  link: "/docs/develop-integrate/artifact-types/helm",
-                },
-                {
-                  text: "Publish artifacts",
-                  link: "/docs/develop-integrate/artifact-types/publish-artifacts",
-                },
-              ],
-            },
-            {
-              text: "Build vectors",
-              link: "/docs/develop-integrate/observe-improve/build-vectors",
-            },
-            {
-              text: "Advanced features",
-              link: "/docs/develop-integrate/advanced-features/",
-              items: [
-                {
-                  text: "Read feature flags in your application",
-                  link: "/docs/develop-integrate/advanced-features/feature-flags",
-                },
-                {
-                  text: "Expose a Service through stage ingress",
-                  link: "/docs/develop-integrate/advanced-features/expose-service",
-                },
-                {
-                  text: "Configure signing and verification",
-                  link: "/docs/develop-integrate/advanced-features/configure-signing-and-verification",
-                },
-                {
-                  text: "Vector Data / Configuration",
-                  collapsed: true,
-                  items: [
-                    {
-                      text: "Overview",
-                      link: "/docs/develop-integrate/vector-data/overview",
-                    },
-                    {
-                      text: "Add configuration to a vector",
-                      link: "/docs/develop-integrate/vector-data/vector-configuration",
-                    },
-                    {
-                      text: "Add deployment results to an artifact",
-                      link: "/docs/develop-integrate/vector-data/deployment-results",
-                    },
-                    {
-                      text: "Access vector data in your application",
-                      link: "/docs/develop-integrate/vector-data/access-vector-data",
-                    },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          text: "Deploy & Operate",
-          collapsed: true,
-          items: [
-            {
-              text: "Prepare",
-              items: [
-                {
-                  text: "System architecture",
-                  link: "/docs/deploy-operate/plan/system-architecture",
-                },
-                {
-                  text: "Plan for high availability",
-                  link: "/docs/deploy-operate/plan/high-availability",
-                },
-                {
-                  text: "Gateway routing",
-                  link: "/docs/deploy-operate/plan/gateway-routing",
-                },
-              ],
-            },
-            {
-              text: "Install the platform",
-              items: [
-                {
-                  text: "Install Konfidence",
-                  link: "/docs/deploy-operate/install/konfidence-installation",
-                },
-                {
-                  text: "Give teams access to the dashboard and API",
-                  link: "/docs/deploy-operate/install/expose-api",
-                },
-                {
-                  text: "Choose and install deployers",
-                  collapsed: true,
-                  items: [
-                    {
-                      text: "Choose a deployer",
-                      link: "/docs/deploy-operate/install/deployer/overview",
-                    },
-                    {
-                      text: "Install the Kubernetes deployer",
-                      link: "/docs/deploy-operate/install/deployer/kubernetes",
-                    },
-                    {
-                      text: "Supported Gateways",
-                      collapsed: true,
-                      items: [
-                        {
-                          text: "Envoy Gateway",
-                          link: "/docs/deploy-operate/install/deployer/kubernetes/envoy-gateway",
-                        },
-                        {
-                          text: "Istio",
-                          link: "/docs/deploy-operate/install/deployer/kubernetes/istio",
-                        },
-                        {
-                          text: "Traefik",
-                          link: "/docs/deploy-operate/install/deployer/kubernetes/traefik",
-                        },
-                      ],
-                    },
-                  ],
-                },
-                {
-                  text: "Connect artifact registries",
-                  link: "/docs/deploy-operate/install/connect-registries",
-                },
-              ],
-            },
-            {
-              text: "Administer projects and access",
-              items: [
-                {
-                  text: "Create a project",
-                  link: "/docs/deploy-operate/control-access/projects",
-                },
-                {
-                  text: "Grant teams access to a project",
-                  link: "/docs/deploy-operate/control-access/access-control",
-                },
-                {
-                  text: "Grant CI pipelines access",
-                  link: "/docs/deploy-operate/control-access/grant-ci-access",
-                },
-              ],
-            },
-            {
-              text: "Prepare delivery environments",
-              items: [
-                {
-                  text: "Create a landscape",
-                  link: "/docs/deploy-operate/manage-delivery/landscapes",
-                },
-                {
-                  text: "Configure deployment targets for a landscape",
-                  link: "/docs/deploy-operate/manage-delivery/deployment-targets",
-                },
-                {
-                  text: "Configure landscape services",
-                  collapsed: true,
-                  items: [
-                    {
-                      text: "Choose landscape services",
-                      link: "/docs/deploy-operate/install/runtime-components/overview",
-                    },
-                    {
-                      text: "Install the Vector Data Service",
-                      link: "/docs/deploy-operate/install/runtime-components/vector-data-service",
-                    },
-                  ],
-                },
-              ],
-            },
-            {
-              text: "Run delivery",
-              items: [
-                {
-                  text: "Create a stage",
-                  link: "/docs/deploy-operate/manage-delivery/stages",
-                },
-                {
-                  text: "Set up and run promotion flows",
-                  link: "/docs/deploy-operate/manage-delivery/promote-vectors",
-                },
-              ],
-            },
-          ],
-        },
-        {
-          text: "Reference",
-          collapsed: true,
-          items: [
-            { text: "Glossary", link: "/docs/reference/glossary" },
-            { text: "CRDs", link: "/docs/reference/crd" },
-            { text: "CLI", link: "/docs/reference/cli" },
-            { text: "API", link: "/docs/reference/api" },
-            {
-              text: "Deployer specification",
-              link: "https://github.com/konfidence-project/konfidence/blob/main/conformance/specs/deployer.md",
-            },
-            { text: "Helm values: konfidence", link: "/docs/reference/helm-values-konfidence" },
-            { text: "Helm values: orchestrator", link: "/docs/reference/helm-values-orchestrator" },
-          ],
-        },
-      ],
-    },
+    // Sidebar navigation: one tree per version
+    sidebar,
 
     // Edit link configuration
     editLink: {
@@ -358,6 +168,19 @@ export default defineConfig({
     // search configuration
     search: {
       provider: "local",
+      options: {
+        miniSearch: {
+          searchOptions: {
+            // every version is indexed; keep hits within the reader's own one.
+            // serialized into the client, so it must not use config variables
+            filter: (result: { id: string }) => {
+              // oxlint-disable-next-line unicorn/consistent-function-scoping -- must stay inside the serialized function
+              const prefix = (path: string) => path.match(/^\/(\d+\.\d+)\//)?.[1] ?? "";
+              return prefix(result.id) === prefix(window.location.pathname);
+            },
+          },
+        },
+      },
     },
   },
 });
