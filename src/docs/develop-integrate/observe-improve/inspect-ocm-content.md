@@ -1,6 +1,6 @@
 ---
 title: Inspect OCM content
-description: Inspect vector and artifact content and compare two vectors using the Konfidence API and UI.
+description: Inspect vector and artifact content and compare two vectors using the Konfidence API, UI, and CLI.
 outline: [ 2, 3 ]
 editLink: true
 lastUpdated: true
@@ -8,18 +8,18 @@ lastUpdated: true
 
 # Inspect OCM content
 
-Konfidence exposes three read endpoints that give you direct access to the OCM data behind your vectors and artifacts:
+Konfidence exposes three read endpoints that give you direct access to the Open Component Model (OCM) data behind your vectors and artifacts:
 
-- **Vector content** - the component list and vector configuration (feature flags and authored config) for one or more
+- **Vector content**: the component list and vector configuration (feature flags and authored config) for one or more
   vectors.
-- **Artifact content** - the type, tasks, resources, and reuse policy of a single artifact.
-- **Vector diff** - a structured diff between two vectors, showing which components changed and how the vector
+- **Artifact content**: the type, tasks, resources, and reuse policy of a single artifact.
+- **Vector diff**: a structured diff between two vectors, showing which components changed and how the vector
   configuration changed.
 
 These capabilities are available through the Konfidence UI during the promotion flow, through the REST API, and through
 the `kden` CLI.
 
-Repeated requests for the same ref are served efficiently - the API server avoids redundant registry round-trips
+Repeated requests for the same ref are served efficiently. The API server avoids redundant registry round-trips
 by using a caching mechanism so response times stay consistent even under concurrent access or repeated page loads.
 
 For architectural context, see [ADR-0045](../../extend-customize/decisions/adr-0045-ocm-content-layer.md).
@@ -28,13 +28,13 @@ For architectural context, see [ADR-0045](../../extend-customize/decisions/adr-0
 
 All three endpoints identify vectors and artifacts by their OCM ref string. The format is:
 
-```
+```text
 registry//component:version
 ```
 
 For example:
 
-```
+```text
 registry.example.com//konfidence.io/payment-hub:1.0.0
 ```
 
@@ -53,7 +53,7 @@ parameter, percent-encode the entire ref string:
 
 Example:
 
-```
+```text
 registry.example.com%2F%2Fkonfidence.io%2Fpayment-hub%3A1.0.0
 ```
 
@@ -64,7 +64,7 @@ before appending it.
 
 All three endpoints require a bearer token. Pass it in the `Authorization` header:
 
-```
+```http
 Authorization: Bearer <token>
 ```
 
@@ -73,17 +73,17 @@ the [API reference](../../reference/api.md) for the full authentication flow.
 
 ## Vector content
 
-Returns the component list and vector configuration for one or more vectors.
+Use this endpoint to get the component list and vector configuration for one or more vectors.
 
 ### API
 
-```
+```http
 GET /v1/projects/{projectId}/vectors/content?refs=<encoded-ref>&refs=<encoded-ref>
 ```
 
 Pass `refs` once per vector. The parameter is repeated, not comma-separated:
 
-```
+```text
 ?refs=registry.example.com%2F%2Fmy-org%2Fpayment-hub%3A1.0.0&refs=registry.example.com%2F%2Fmy-org%2Fpayment-hub%3A1.1.0
 ```
 
@@ -131,17 +131,17 @@ kden vector content \
   --projectId <projectId>
 ```
 
-The CLI accepts raw unencoded ref strings - percent-encoding is handled internally.
+Pass ref strings without percent-encoding. The CLI handles the encoding internally.
 
-The default `--output pretty` prints one section per vector with three subsections: **Components**, **Features**, and **Authored**. Use `--output json` or `--output yaml` for machine-readable output or when config values contain maps or arrays that are truncated in the table view.
+The default output format, `--output pretty`, prints one section per vector with three subsections: **Components**, **Features**, and **Authored**. Use `--output json` or `--output yaml` for machine-readable output or when config values contain maps or arrays that are truncated in the table view.
 
 ## Artifact content
 
-Returns the type, tasks, resources, and reuse policy for a single artifact.
+Use this endpoint to get the type, tasks, resources, and reuse policy for a single artifact.
 
 ### API
 
-```
+```http
 GET /v1/projects/{projectId}/artifacts/content?ref=<encoded-ref>
 ```
 
@@ -178,18 +178,18 @@ kden artifact content \
   --projectId <projectId>
 ```
 
-The CLI accepts a raw unencoded ref string — percent-encoding is handled internally.
+Pass the ref string without percent-encoding. The CLI handles the encoding internally.
 
-The default `--output pretty` prints the artifact type, reuse policy, resources, and tasks. Use `--output json` or `--output yaml` for machine-readable output.
+The default output format, `--output pretty`, prints the artifact type, reuse policy, resources, and tasks. Use `--output json` or `--output yaml` for machine-readable output.
 
 ## Vector diff
 
-Returns a structured diff between two vectors. Use this to understand exactly what changed before promoting a new vector
+Use this endpoint to compare two vectors and understand what changed before promoting a new vector
 version.
 
 ### API
 
-```
+```http
 GET /v1/projects/{projectId}/vectors/diff?left=<encoded-ref>&right=<encoded-ref>&includeUnchanged=false
 ```
 
@@ -198,9 +198,9 @@ GET /v1/projects/{projectId}/vectors/diff?left=<encoded-ref>&right=<encoded-ref>
 **`includeUnchanged` flag**
 
 By default, the diff omits components and config entries that are identical in both vectors. Set `includeUnchanged=true`
-to include them. This is useful when you want to verify the full component set rather than only the delta.
+to include them. This is useful when you want to verify the full component set rather than only the changes.
 
-**Response shape:**
+**Example response with `includeUnchanged=true`:**
 
 ```json
 {
@@ -252,7 +252,7 @@ kden vector diff \
   --projectId <projectId>
 ```
 
-The CLI accepts raw unencoded ref strings and percent-encoding is handled internally.
+Pass ref strings without percent-encoding. The CLI handles the encoding internally.
 
 **`--include-unchanged` flag**
 
@@ -266,12 +266,12 @@ kden vector diff \
   --include-unchanged
 ```
 
-The default `--output pretty` prints three sections: **Components**, **Features**, and **Authored**. Each row shows the component or key, its change type (color-coded), and the left and right values. Map values render inline as `map[key:value ...]` and arrays as `[value value ...]`. For entries with large or complex values, use `--output json` or `--output yaml` to see the full data.
+The default output format, `--output pretty`, prints three sections: **Components**, **Features**, and **Authored**. Each row shows the component or key, its change type (color-coded), and the left and right values. Map values render inline as `map[key:value ...]` and arrays as `[value value ...]`. For entries with large or complex values, use `--output json` or `--output yaml` to see the full data.
 
 ## Diff change types
 
-Each entry in `components`, `config.features`, and `config.authored` carries a `changeType` and the fields that go with
-it:
+Each entry in `components`, `config.features`, and `config.authored` has a `changeType`. The following table shows which
+fields are present for each change type:
 
 | `changeType` | `leftVersion` / `leftValue` | `rightVersion` / `rightValue` |
 |--------------|-----------------------------|-------------------------------|
@@ -290,9 +290,9 @@ of what will change before they approve or reject the promotion.
 
 The diff view in the UI uses the same data as the vector diff endpoint. It shows:
 
-- **Components** - which artifact versions changed, were added, or were removed.
-- **Features** - feature flag values that changed between the two vectors.
-- **Authored config** - authored configuration entries that changed.
+- **Components**: which artifact versions changed, were added, or were removed.
+- **Features**: feature flag values that changed between the two vectors.
+- **Authored config**: authored configuration entries that changed.
 
 Unchanged entries are hidden by default. The UI provides a toggle to include them.
 
