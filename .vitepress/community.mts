@@ -31,6 +31,7 @@ export const communitySidebar: DefaultTheme.SidebarItem[] = [
     items: [
       { text: "Contributing", link: "/docs/extend-customize/code-of-conduct" },
       { text: "Local development", link: "/docs/extend-customize/local-development" },
+      { text: "Test a deployer", link: "/docs/extend-customize/test-deployer-conformance" },
     ],
   },
   {

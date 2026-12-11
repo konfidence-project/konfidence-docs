@@ -13,6 +13,7 @@ Hear from the people building Konfidence or contribute through development and d
 - [Talks and podcasts](./talks-and-podcasts.md)
 - [Contributing](./code-of-conduct.md)
 - [Local development](./local-development.md)
+- [Test a deployer](./test-deployer-conformance.md)
 - [Style guide](./styleguide.md)
 - [Guide templates](./guide-templates.md)
 - [Architecture decisions](./decisions/index.md)
