@@ -47,7 +47,7 @@ OCM ref strings contain characters (`/`, `:`) that have reserved meaning in URLs
 parameter, percent-encode the entire ref string:
 
 | Character | Encoded |
-|-----------|---------|
+| --------- | ------- |
 | `/`       | `%2F`   |
 | `:`       | `%3A`   |
 
@@ -282,7 +282,7 @@ Each entry in `components`, `config.features`, and `config.authored` carries a `
 it:
 
 | `changeType` | `leftVersion` / `leftValue` | `rightVersion` / `rightValue` |
-|--------------|-----------------------------|-------------------------------|
+| ------------ | --------------------------- | ----------------------------- |
 | `added`      | absent                      | present                       |
 | `removed`    | present                     | absent                        |
 | `changed`    | present                     | present                       |
