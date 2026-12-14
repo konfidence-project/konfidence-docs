@@ -1,5 +1,5 @@
 ---
-title: Inspect OCM content
+title: Inspecting vector and artifact contents
 description: Inspect vector and artifact content and compare two vectors using the Konfidence API and UI.
 outline: [ 2, 3 ]
 editLink: true
@@ -68,8 +68,10 @@ All three endpoints require a bearer token. Pass it in the `Authorization` heade
 Authorization: Bearer <token>
 ```
 
-Get a token with `kden login` or by passing `--access-token` to any `kden` command. See
-the [API reference](../../reference/api.md) for the full authentication flow.
+Use `kden login` for interactive CLI use — subsequent `kden` commands use the session automatically. For direct API
+requests you need a bearer token: in a local development environment, obtain one from
+the [workload identity simulator](../../extend-customize/local-development.md#use-the-cli). For non-local environments,
+see your platform's OIDC configuration or the [API reference](../../reference/api.md) for the full authentication flow.
 
 ## Vector content
 
@@ -133,7 +135,9 @@ kden vector content \
 
 The CLI accepts raw unencoded ref strings - percent-encoding is handled internally.
 
-The default `--output pretty` prints one section per vector with three subsections: **Components**, **Features**, and **Authored**. Use `--output json` or `--output yaml` for machine-readable output or when config values contain maps or arrays that are truncated in the table view.
+The default `--output pretty` prints one section per vector with three subsections: **Components**, **Features**, and
+**Authored**. Use `--output json` or `--output yaml` for machine-readable output or when config values contain maps or
+arrays that are truncated in the table view.
 
 ## Artifact content
 
@@ -180,7 +184,8 @@ kden artifact content \
 
 The CLI accepts a raw unencoded ref string — percent-encoding is handled internally.
 
-The default `--output pretty` prints the artifact type, reuse policy, resources, and tasks. Use `--output json` or `--output yaml` for machine-readable output.
+The default `--output pretty` prints the artifact type, reuse policy, resources, and tasks. Use `--output json` or
+`--output yaml` for machine-readable output.
 
 ## Vector diff
 
@@ -266,7 +271,10 @@ kden vector diff \
   --include-unchanged
 ```
 
-The default `--output pretty` prints three sections: **Components**, **Features**, and **Authored**. Each row shows the component or key, its change type (color-coded), and the left and right values. Map values render inline as `map[key:value ...]` and arrays as `[value value ...]`. For entries with large or complex values, use `--output json` or `--output yaml` to see the full data.
+The default `--output pretty` prints three sections: **Components**, **Features**, and **Authored**. Each row shows the
+component or key, its change type (color-coded), and the left and right values. Map values render inline as
+`map[key:value ...]` and arrays as `[value value ...]`. For entries with large or complex values, use `--output json` or
+`--output yaml` to see the full data.
 
 ## Diff change types
 

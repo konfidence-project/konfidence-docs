@@ -206,6 +206,18 @@ kden login
 
 If you use the setup without an identity provider, the default endpoint is `http://localhost:8090/api`. You can change it with `kden config set api-endpoint <url>`.
 
+To make direct API requests with a bearer token, start the [workload identity simulator](#workload-identity-simulator) and request a token from its helper endpoint:
+
+```bash
+TOKEN=$(curl -s http://localhost:8092/token | jq -r .id_token)
+```
+
+Pass the token in the `Authorization` header of your requests:
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" https://api.localhost/api/v1/<endpoint>
+```
+
 ## Optional services
 
 Add these services only when your change needs them.
