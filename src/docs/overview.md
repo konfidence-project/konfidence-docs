@@ -16,12 +16,12 @@ Your deployer determines which artifact types you can deliver and how they run. 
 
 Choose a starting point based on the work you own:
 
-| Your role | Start here | What you can do |
-| --- | --- | --- |
-| New user | [Getting started](./getting-started/index.md) | Run Konfidence locally and deliver your first application. |
+| Your role                                 | Start here                                          | What you can do                                                                                     |
+| ----------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| New user                                  | [Getting started](./getting-started/index.md)       | Run Konfidence locally and deliver your first application.                                          |
 | Platform team, administrator, or operator | [Install & Configure](./install-configure/index.md) | Prepare the platform, choose a deployer, install components, and configure access and environments. |
-| Application developer | [Build & Assemble](./build-assemble/index.md) | Publish artifacts and combine them with configuration into an immutable vector. |
-| Release and delivery team | [Deploy & Promote](./deploy-promote/index.md) | Deploy a vector to a stage and promote the same version through delivery checkpoints. |
+| Application developer                     | [Build & Assemble](./build-assemble/index.md)       | Publish artifacts and combine them with configuration into an immutable vector.                     |
+| Release and delivery team                 | [Deploy & Promote](./deploy-promote/index.md)       | Deploy a vector to a stage and promote the same version through delivery checkpoints.               |
 
 ## Find a guide by task
 
