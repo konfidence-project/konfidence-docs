@@ -35,7 +35,7 @@ Organizations choose landscape boundaries according to their needs. A boundary m
 
 Common designs use landscapes for development and production, for geographic regions, or for combinations such as production in the EU. These are conventions rather than fixed environment types. Two landscapes can use the same underlying infrastructure, while one landscape can provide several kinds of [deployment target](./deployment-model.md#deployment-targets-configure-destinations).
 
-Each landscape belongs to a [project](../deploy-operate/control-access/projects.md). Konfidence groups its stages, target configuration, credentials, and deployment resources within that landscape. This keeps independently operated contexts separate while allowing one Konfidence installation to manage them consistently.
+Each landscape belongs to a [project](../install-configure/control-access/projects.md). Konfidence groups its stages, target configuration, credentials, and deployment resources within that landscape. This keeps independently operated contexts separate while allowing one Konfidence installation to manage them consistently.
 
 ## Stages express delivery intent
 
@@ -61,7 +61,7 @@ The following example shows how one project can separate development and product
 
 In this example, team development and integration stages share the development landscape's underlying infrastructure. The production stages are isolated under stricter operational requirements. The EU and US stages may advance independently even when they select the same vector.
 
-Stages in the same landscape can also [share deployments of reusable artifacts](../develop-integrate/artifact-types/index.md#choose-whether-vectors-share-one-instance-of-your-artifact). For example, if two team vectors contain the same stable database [artifact](../reference/glossary.md#artifact), Konfidence can reuse that deployment instead of creating one copy per stage. Separating the production landscape prevents this sharing from crossing the intended operational boundary.
+Stages in the same landscape can also [share deployments of reusable artifacts](../build-assemble/artifact-types/index.md#choose-whether-vectors-share-one-instance-of-your-artifact). For example, if two team vectors contain the same stable database [artifact](../reference/glossary.md#artifact), Konfidence can reuse that deployment instead of creating one copy per stage. Separating the production landscape prevents this sharing from crossing the intended operational boundary.
 
 ::: details Why the concepts are separated
 
@@ -86,8 +86,8 @@ Use these pages to explore related concepts or configure the resources described
 - [Artifacts and vectors](./vectors-and-artifacts.md) explains the immutable application versions selected by stages.
 - [Delivery flow](./delivery-flow.md) explains how vectors move between delivery checkpoints.
 - [Deployment model](./deployment-model.md) explains how artifacts, artifact types, deployers, and targets connect.
-- [Create a landscape](../deploy-operate/manage-delivery/landscapes.md) explains how operators establish landscape boundaries.
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md) explains how a landscape is connected to infrastructure.
-- [Create a stage](../deploy-operate/manage-delivery/stages.md) explains how to define and inspect delivery checkpoints.
-- [Set up and run promotion flows](../deploy-operate/manage-delivery/promote-vectors.md) explains how to connect stages in a controlled delivery flow.
+- [Create a landscape](../install-configure/manage-delivery/landscapes.md) explains how operators establish landscape boundaries.
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md) explains how a landscape is connected to infrastructure.
+- [Create a stage](../deploy-promote/stages.md) explains how to define and inspect delivery checkpoints.
+- [Set up and run promotion flows](../deploy-promote/promote-vectors.md) explains how to connect stages in a controlled delivery flow.
 - [Delivery flow](./delivery-flow.md#runtime-boundary) explains the runtime lifecycle after a stage selects a vector.

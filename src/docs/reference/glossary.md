@@ -22,30 +22,30 @@ Continuous integration (CI) pipelines publish artifacts to an OCM-compliant repo
 
 ::: details Pages that use this term
 
-- [Advanced features](../develop-integrate/advanced-features/index.md)
-- [Author a Helm artifact](../develop-integrate/artifact-types/helm.md)
-- [Author a Kustomize artifact](../develop-integrate/artifact-types/kustomize.md)
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md)
-- [Choose a deployer](../deploy-operate/install/deployer/overview.md)
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
-- [Configure signing and verification](../develop-integrate/advanced-features/configure-signing-and-verification.md)
+- [Advanced features](../build-assemble/advanced-features/index.md)
+- [Author a Helm artifact](../build-assemble/artifact-types/helm.md)
+- [Author a Kustomize artifact](../build-assemble/artifact-types/kustomize.md)
+- [Build vectors](../build-assemble/observe-improve/build-vectors.md)
+- [Choose a deployer](../install-configure/install/deployer/overview.md)
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md)
+- [Configure signing and verification](../build-assemble/advanced-features/configure-signing-and-verification.md)
 - [Core concepts](../core-concepts/index.md)
-- [Create a landscape](../deploy-operate/manage-delivery/landscapes.md)
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Create a landscape](../install-configure/manage-delivery/landscapes.md)
+- [Create a stage](../deploy-promote/stages.md)
 - [Deliver an application](../getting-started/deliver-an-application.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
 - [Deployment model](../core-concepts/deployment-model.md)
-- [Develop & Integrate](../develop-integrate/index.md)
-- [Grant teams access to a project](../deploy-operate/control-access/access-control.md)
-- [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
+- [Develop & Integrate](../build-assemble/index.md)
+- [Grant teams access to a project](../install-configure/control-access/access-control.md)
+- [Install the Kubernetes deployer](../install-configure/install/deployer/kubernetes.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
 - [Local development](../extend-customize/local-development.md)
-- [Observe & Deliver](../develop-integrate/observe-improve/index.md)
-- [Prepare your application](../develop-integrate/prepare-your-application.md)
-- [Publish artifacts](../develop-integrate/artifact-types/publish-artifacts.md)
-- [Read feature flags in your application](../develop-integrate/advanced-features/feature-flags.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
+- [Observe & Deliver](../build-assemble/observe-improve/index.md)
+- [Prepare your application](../build-assemble/prepare-your-application.md)
+- [Publish artifacts](../build-assemble/artifact-types/publish-artifacts.md)
+- [Read feature flags in your application](../build-assemble/advanced-features/feature-flags.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
 - [Vectors and Artifacts](../core-concepts/vectors-and-artifacts.md)
 
 :::
@@ -68,13 +68,13 @@ An artifact type is a vendor-owned identifier for an artifact's packaging and de
 ::: details Pages that use this term
 
 - [Deployer specification](https://github.com/konfidence-project/konfidence/blob/main/conformance/specs/deployer.md)
-- [Choose a deployer](../deploy-operate/install/deployer/overview.md)
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Choose a deployer](../install-configure/install/deployer/overview.md)
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md)
+- [Create a stage](../deploy-promote/stages.md)
 - [Deployment model](../core-concepts/deployment-model.md)
-- [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
+- [Install the Kubernetes deployer](../install-configure/install/deployer/kubernetes.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
 
 :::
 
@@ -85,7 +85,7 @@ The delivery flow is the path from published artifacts to the vector each stage 
 ::: details Pages that use this term
 
 - [Core concepts](../core-concepts/index.md)
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Create a stage](../deploy-promote/stages.md)
 - [Deliver an application](../getting-started/deliver-an-application.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
@@ -101,20 +101,20 @@ The current release provides one deployer for Kubernetes, installed with the [la
 
 ::: details Pages that use this term
 
-- [Author a Helm artifact](../develop-integrate/artifact-types/helm.md)
-- [Author a Kustomize artifact](../develop-integrate/artifact-types/kustomize.md)
-- [Choose a deployer](../deploy-operate/install/deployer/overview.md)
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
+- [Author a Helm artifact](../build-assemble/artifact-types/helm.md)
+- [Author a Kustomize artifact](../build-assemble/artifact-types/kustomize.md)
+- [Choose a deployer](../install-configure/install/deployer/overview.md)
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md)
 - [Core concepts](../core-concepts/index.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
 - [Deployment model](../core-concepts/deployment-model.md)
-- [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
-- [Install the Vector Data Service](../deploy-operate/install/runtime-components/vector-data-service.md)
+- [Install the Kubernetes deployer](../install-configure/install/deployer/kubernetes.md)
+- [Install the Vector Data Service](../install-configure/install/runtime-components/vector-data-service.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
 - [Local development](../extend-customize/local-development.md)
-- [System architecture](../deploy-operate/plan/system-architecture.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
+- [System architecture](../install-configure/plan/system-architecture.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
 
 :::
 
@@ -124,17 +124,17 @@ A deployment result is a value that a deployer produces while it deploys an arti
 
 ::: details Pages that use this term
 
-- [Access vector data in your application](../develop-integrate/vector-data/access-vector-data.md)
-- [Choose a deployer](../deploy-operate/install/deployer/overview.md)
-- [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
-- [Prepare your application](../develop-integrate/prepare-your-application.md)
+- [Access vector data in your application](../build-assemble/vector-data/access-vector-data.md)
+- [Choose a deployer](../install-configure/install/deployer/overview.md)
+- [Install the Kubernetes deployer](../install-configure/install/deployer/kubernetes.md)
+- [Prepare your application](../build-assemble/prepare-your-application.md)
 - [Quickstart](../getting-started/quickstart.md)
-- [Gateway routing](../deploy-operate/plan/gateway-routing.md)
-- [Set up Envoy Gateway](../deploy-operate/install/deployer/kubernetes/envoy-gateway.md)
-- [Set up Istio](../deploy-operate/install/deployer/kubernetes/istio.md)
-- [Set up Traefik](../deploy-operate/install/deployer/kubernetes/traefik.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
-- [Vector data overview](../develop-integrate/vector-data/overview.md)
+- [Gateway routing](../install-configure/plan/gateway-routing.md)
+- [Set up Envoy Gateway](../install-configure/install/deployer/kubernetes/envoy-gateway.md)
+- [Set up Istio](../install-configure/install/deployer/kubernetes/istio.md)
+- [Set up Traefik](../install-configure/install/deployer/kubernetes/traefik.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
+- [Vector data overview](../build-assemble/vector-data/overview.md)
 
 :::
 
@@ -144,12 +144,12 @@ A deployment target configures a destination for one artifact type in a landscap
 
 ::: details Pages that use this term
 
-- [Choose a deployer](../deploy-operate/install/deployer/overview.md)
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Choose a deployer](../install-configure/install/deployer/overview.md)
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md)
+- [Create a stage](../deploy-promote/stages.md)
 - [Deployment model](../core-concepts/deployment-model.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
 
 :::
 
@@ -159,15 +159,15 @@ A feature flag is a named value in the [vector configuration](#vector-configurat
 
 ::: details Pages that use this term
 
-- [Access vector data in your application](../develop-integrate/vector-data/access-vector-data.md)
-- [Add configuration to a vector](../develop-integrate/vector-data/vector-configuration.md)
-- [Advanced features](../develop-integrate/advanced-features/index.md)
-- [Install the Vector Data Service](../deploy-operate/install/runtime-components/vector-data-service.md)
-- [Prepare your application](../develop-integrate/prepare-your-application.md)
-- [Read feature flags in your application](../develop-integrate/advanced-features/feature-flags.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
-- [Vector data overview](../develop-integrate/vector-data/overview.md)
+- [Access vector data in your application](../build-assemble/vector-data/access-vector-data.md)
+- [Add configuration to a vector](../build-assemble/vector-data/vector-configuration.md)
+- [Advanced features](../build-assemble/advanced-features/index.md)
+- [Install the Vector Data Service](../install-configure/install/runtime-components/vector-data-service.md)
+- [Prepare your application](../build-assemble/prepare-your-application.md)
+- [Read feature flags in your application](../build-assemble/advanced-features/feature-flags.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
+- [Vector data overview](../build-assemble/vector-data/overview.md)
 
 :::
 
@@ -179,30 +179,30 @@ Konfidence creates or adopts a dedicated Kubernetes namespace for each landscape
 
 ::: details Pages that use this term
 
-- [Access vector data in your application](../develop-integrate/vector-data/access-vector-data.md)
-- [Author a Helm artifact](../develop-integrate/artifact-types/helm.md)
-- [Author a Kustomize artifact](../develop-integrate/artifact-types/kustomize.md)
-- [Choose a deployer](../deploy-operate/install/deployer/overview.md)
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
-- [Create a landscape](../deploy-operate/manage-delivery/landscapes.md)
-- [Create a project](../deploy-operate/control-access/projects.md)
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Access vector data in your application](../build-assemble/vector-data/access-vector-data.md)
+- [Author a Helm artifact](../build-assemble/artifact-types/helm.md)
+- [Author a Kustomize artifact](../build-assemble/artifact-types/kustomize.md)
+- [Choose a deployer](../install-configure/install/deployer/overview.md)
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md)
+- [Create a landscape](../install-configure/manage-delivery/landscapes.md)
+- [Create a project](../install-configure/control-access/projects.md)
+- [Create a stage](../deploy-promote/stages.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
 - [Deployment model](../core-concepts/deployment-model.md)
-- [Grant teams access to a project](../deploy-operate/control-access/access-control.md)
-- [Install Konfidence](../deploy-operate/install/konfidence-installation.md)
-- [Install the Vector Data Service](../deploy-operate/install/runtime-components/vector-data-service.md)
+- [Grant teams access to a project](../install-configure/control-access/access-control.md)
+- [Install Konfidence](../install-configure/install/konfidence-installation.md)
+- [Install the Vector Data Service](../install-configure/install/runtime-components/vector-data-service.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
-- [Prepare your application](../develop-integrate/prepare-your-application.md)
-- [Read feature flags in your application](../develop-integrate/advanced-features/feature-flags.md)
-- [Gateway routing](../deploy-operate/plan/gateway-routing.md)
-- [Set up Envoy Gateway](../deploy-operate/install/deployer/kubernetes/envoy-gateway.md)
-- [Set up Istio](../deploy-operate/install/deployer/kubernetes/istio.md)
-- [Set up Traefik](../deploy-operate/install/deployer/kubernetes/traefik.md)
-- [System architecture](../deploy-operate/plan/system-architecture.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
-- [Vector data overview](../develop-integrate/vector-data/overview.md)
+- [Prepare your application](../build-assemble/prepare-your-application.md)
+- [Read feature flags in your application](../build-assemble/advanced-features/feature-flags.md)
+- [Gateway routing](../install-configure/plan/gateway-routing.md)
+- [Set up Envoy Gateway](../install-configure/install/deployer/kubernetes/envoy-gateway.md)
+- [Set up Istio](../install-configure/install/deployer/kubernetes/istio.md)
+- [Set up Traefik](../install-configure/install/deployer/kubernetes/traefik.md)
+- [System architecture](../install-configure/plan/system-architecture.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
+- [Vector data overview](../build-assemble/vector-data/overview.md)
 
 :::
 
@@ -212,12 +212,12 @@ The landscape orchestrator executes deployments in a landscape. It runs in the s
 
 ::: details Pages that use this term
 
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
-- [Install Konfidence](../deploy-operate/install/konfidence-installation.md)
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md)
+- [Install Konfidence](../install-configure/install/konfidence-installation.md)
 - [Quickstart](../getting-started/quickstart.md)
-- [System architecture](../deploy-operate/plan/system-architecture.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
-- [Vector data overview](../develop-integrate/vector-data/overview.md)
+- [System architecture](../install-configure/plan/system-architecture.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
+- [Vector data overview](../build-assemble/vector-data/overview.md)
 
 :::
 
@@ -227,10 +227,10 @@ A project provides the organizational boundary for Konfidence resources. The API
 
 ::: details Pages that use this term
 
-- [Configure signing and verification](../develop-integrate/advanced-features/configure-signing-and-verification.md)
-- [Create a landscape](../deploy-operate/manage-delivery/landscapes.md)
-- [Create a project](../deploy-operate/control-access/projects.md)
-- [Grant teams access to a project](../deploy-operate/control-access/access-control.md)
+- [Configure signing and verification](../build-assemble/advanced-features/configure-signing-and-verification.md)
+- [Create a landscape](../install-configure/manage-delivery/landscapes.md)
+- [Create a project](../install-configure/control-access/projects.md)
+- [Grant teams access to a project](../install-configure/control-access/access-control.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
 - [Local development](../extend-customize/local-development.md)
 
@@ -246,9 +246,9 @@ A [`VectorPromotionConfig`](#vectorpromotionconfig) defines a promotion flow. Ko
 
 - [Deliver an application](../getting-started/deliver-an-application.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
-- [Grant teams access to a project](../deploy-operate/control-access/access-control.md)
+- [Grant teams access to a project](../install-configure/control-access/access-control.md)
 - [Quickstart](../getting-started/quickstart.md)
-- [Set up and run promotion flows](../deploy-operate/manage-delivery/promote-vectors.md)
+- [Set up and run promotion flows](../deploy-promote/promote-vectors.md)
 
 :::
 
@@ -260,23 +260,23 @@ Each stage belongs to a landscape and uses the deployment targets configured the
 
 ::: details Pages that use this term
 
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md)
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
+- [Build vectors](../build-assemble/observe-improve/build-vectors.md)
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md)
 - [Core concepts](../core-concepts/index.md)
-- [Create a landscape](../deploy-operate/manage-delivery/landscapes.md)
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Create a landscape](../install-configure/manage-delivery/landscapes.md)
+- [Create a stage](../deploy-promote/stages.md)
 - [Deliver an application](../getting-started/deliver-an-application.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
 - [Deployment model](../core-concepts/deployment-model.md)
-- [Grant teams access to a project](../deploy-operate/control-access/access-control.md)
+- [Grant teams access to a project](../install-configure/control-access/access-control.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
-- [Observe & Deliver](../develop-integrate/observe-improve/index.md)
-- [Gateway routing](../deploy-operate/plan/gateway-routing.md)
-- [Set up Envoy Gateway](../deploy-operate/install/deployer/kubernetes/envoy-gateway.md)
-- [Set up Istio](../deploy-operate/install/deployer/kubernetes/istio.md)
-- [Set up Traefik](../deploy-operate/install/deployer/kubernetes/traefik.md)
-- [Set up and run promotion flows](../deploy-operate/manage-delivery/promote-vectors.md)
-- [System architecture](../deploy-operate/plan/system-architecture.md)
+- [Observe & Deliver](../build-assemble/observe-improve/index.md)
+- [Gateway routing](../install-configure/plan/gateway-routing.md)
+- [Set up Envoy Gateway](../install-configure/install/deployer/kubernetes/envoy-gateway.md)
+- [Set up Istio](../install-configure/install/deployer/kubernetes/istio.md)
+- [Set up Traefik](../install-configure/install/deployer/kubernetes/traefik.md)
+- [Set up and run promotion flows](../deploy-promote/promote-vectors.md)
+- [System architecture](../install-configure/plan/system-architecture.md)
 - [Vectors and Artifacts](../core-concepts/vectors-and-artifacts.md)
 
 :::
@@ -289,33 +289,33 @@ Any change to an artifact reference or to the configuration creates a new vector
 
 ::: details Pages that use this term
 
-- [Access vector data in your application](../develop-integrate/vector-data/access-vector-data.md)
-- [Add configuration to a vector](../develop-integrate/vector-data/vector-configuration.md)
-- [Advanced features](../develop-integrate/advanced-features/index.md)
-- [Author a Helm artifact](../develop-integrate/artifact-types/helm.md)
-- [Author a Kustomize artifact](../develop-integrate/artifact-types/kustomize.md)
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md)
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md)
-- [Configure signing and verification](../develop-integrate/advanced-features/configure-signing-and-verification.md)
+- [Access vector data in your application](../build-assemble/vector-data/access-vector-data.md)
+- [Add configuration to a vector](../build-assemble/vector-data/vector-configuration.md)
+- [Advanced features](../build-assemble/advanced-features/index.md)
+- [Author a Helm artifact](../build-assemble/artifact-types/helm.md)
+- [Author a Kustomize artifact](../build-assemble/artifact-types/kustomize.md)
+- [Build vectors](../build-assemble/observe-improve/build-vectors.md)
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md)
+- [Configure signing and verification](../build-assemble/advanced-features/configure-signing-and-verification.md)
 - [Core concepts](../core-concepts/index.md)
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Create a stage](../deploy-promote/stages.md)
 - [Deliver an application](../getting-started/deliver-an-application.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
 - [Deployment model](../core-concepts/deployment-model.md)
-- [Grant teams access to a project](../deploy-operate/control-access/access-control.md)
-- [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
-- [Install the Vector Data Service](../deploy-operate/install/runtime-components/vector-data-service.md)
+- [Grant teams access to a project](../install-configure/control-access/access-control.md)
+- [Install the Kubernetes deployer](../install-configure/install/deployer/kubernetes.md)
+- [Install the Vector Data Service](../install-configure/install/runtime-components/vector-data-service.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
 - [Local development](../extend-customize/local-development.md)
-- [Prepare your application](../develop-integrate/prepare-your-application.md)
-- [Publish artifacts](../develop-integrate/artifact-types/publish-artifacts.md)
+- [Prepare your application](../build-assemble/prepare-your-application.md)
+- [Publish artifacts](../build-assemble/artifact-types/publish-artifacts.md)
 - [Quickstart](../getting-started/quickstart.md)
-- [Read feature flags in your application](../develop-integrate/advanced-features/feature-flags.md)
-- [Set up and run promotion flows](../deploy-operate/manage-delivery/promote-vectors.md)
-- [System architecture](../deploy-operate/plan/system-architecture.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
-- [Vector data overview](../develop-integrate/vector-data/overview.md)
+- [Read feature flags in your application](../build-assemble/advanced-features/feature-flags.md)
+- [Set up and run promotion flows](../deploy-promote/promote-vectors.md)
+- [System architecture](../install-configure/plan/system-architecture.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
+- [Vector data overview](../build-assemble/vector-data/overview.md)
 - [Vectors and Artifacts](../core-concepts/vectors-and-artifacts.md)
 
 :::
@@ -326,9 +326,9 @@ Vector configuration is data that you add to a vector: feature flags and free-fo
 
 ::: details Pages that use this term
 
-- [Access vector data in your application](../develop-integrate/vector-data/access-vector-data.md)
-- [Add configuration to a vector](../develop-integrate/vector-data/vector-configuration.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
+- [Access vector data in your application](../build-assemble/vector-data/access-vector-data.md)
+- [Add configuration to a vector](../build-assemble/vector-data/vector-configuration.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
 
 :::
 
@@ -338,13 +338,13 @@ Vector data is runtime data that belongs to one vector deployment. It contains t
 
 ::: details Pages that use this term
 
-- [Access vector data in your application](../develop-integrate/vector-data/access-vector-data.md)
-- [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
-- [Install the Vector Data Service](../deploy-operate/install/runtime-components/vector-data-service.md)
-- [Read feature flags in your application](../develop-integrate/advanced-features/feature-flags.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
-- [Vector data overview](../develop-integrate/vector-data/overview.md)
+- [Access vector data in your application](../build-assemble/vector-data/access-vector-data.md)
+- [Install the Kubernetes deployer](../install-configure/install/deployer/kubernetes.md)
+- [Install the Vector Data Service](../install-configure/install/runtime-components/vector-data-service.md)
+- [Read feature flags in your application](../build-assemble/advanced-features/feature-flags.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
+- [Vector data overview](../build-assemble/vector-data/overview.md)
 
 :::
 
@@ -354,16 +354,16 @@ The vector data service is a runtime component that serves vector data to worklo
 
 ::: details Pages that use this term
 
-- [Access vector data in your application](../develop-integrate/vector-data/access-vector-data.md)
-- [Advanced features](../develop-integrate/advanced-features/index.md)
-- [Install Konfidence](../deploy-operate/install/konfidence-installation.md)
-- [Install the Vector Data Service](../deploy-operate/install/runtime-components/vector-data-service.md)
-- [Prepare your application](../develop-integrate/prepare-your-application.md)
+- [Access vector data in your application](../build-assemble/vector-data/access-vector-data.md)
+- [Advanced features](../build-assemble/advanced-features/index.md)
+- [Install Konfidence](../install-configure/install/konfidence-installation.md)
+- [Install the Vector Data Service](../install-configure/install/runtime-components/vector-data-service.md)
+- [Prepare your application](../build-assemble/prepare-your-application.md)
 - [Quickstart](../getting-started/quickstart.md)
-- [Read feature flags in your application](../develop-integrate/advanced-features/feature-flags.md)
-- [Types of artifacts](../develop-integrate/artifact-types/index.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
-- [Vector data overview](../develop-integrate/vector-data/overview.md)
+- [Read feature flags in your application](../build-assemble/advanced-features/feature-flags.md)
+- [Types of artifacts](../build-assemble/artifact-types/index.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
+- [Vector data overview](../build-assemble/vector-data/overview.md)
 
 :::
 
@@ -377,12 +377,12 @@ An `ArtifactDeployment` is a custom resource that describes the deployment of on
 
 ::: details Pages that use this term
 
-- [Author a Helm artifact](../develop-integrate/artifact-types/helm.md)
-- [Author a Kustomize artifact](../develop-integrate/artifact-types/kustomize.md)
+- [Author a Helm artifact](../build-assemble/artifact-types/helm.md)
+- [Author a Kustomize artifact](../build-assemble/artifact-types/kustomize.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
-- [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
+- [Install the Kubernetes deployer](../install-configure/install/deployer/kubernetes.md)
 - [Landscapes and stages](../core-concepts/landscapes-and-stages.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
 
 :::
 
@@ -392,7 +392,7 @@ A `StageVersion` is a custom resource that captures one immutable rollout of a s
 
 ::: details Pages that use this term
 
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Create a stage](../deploy-promote/stages.md)
 
 :::
 
@@ -412,7 +412,7 @@ A `VectorActivation` is a custom resource that starts the activation of a vector
 
 ::: details Pages that use this term
 
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Create a stage](../deploy-promote/stages.md)
 
 :::
 
@@ -422,13 +422,13 @@ A `VectorDeployment` is a custom resource that deploys all artifacts of one vect
 
 ::: details Pages that use this term
 
-- [Author a Helm artifact](../develop-integrate/artifact-types/helm.md)
-- [Configure signing and verification](../develop-integrate/advanced-features/configure-signing-and-verification.md)
-- [Create a stage](../deploy-operate/manage-delivery/stages.md)
+- [Author a Helm artifact](../build-assemble/artifact-types/helm.md)
+- [Configure signing and verification](../build-assemble/advanced-features/configure-signing-and-verification.md)
+- [Create a stage](../deploy-promote/stages.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
-- [Publish artifacts](../develop-integrate/artifact-types/publish-artifacts.md)
-- [Use deployment results](../develop-integrate/vector-data/deployment-results.md)
-- [Vector data overview](../develop-integrate/vector-data/overview.md)
+- [Publish artifacts](../build-assemble/artifact-types/publish-artifacts.md)
+- [Use deployment results](../deploy-promote/deployment-results.md)
+- [Vector data overview](../build-assemble/vector-data/overview.md)
 
 :::
 
@@ -439,7 +439,7 @@ A `VectorPromotion` is a custom resource that runs a promotion flow once. It pin
 ::: details Pages that use this term
 
 - [Delivery Flow](../core-concepts/delivery-flow.md)
-- [Set up and run promotion flows](../deploy-operate/manage-delivery/promote-vectors.md)
+- [Set up and run promotion flows](../deploy-promote/promote-vectors.md)
 
 :::
 
@@ -449,10 +449,10 @@ A `VectorPromotionConfig` is a custom resource that defines a promotion flow fro
 
 ::: details Pages that use this term
 
-- [Create a project](../deploy-operate/control-access/projects.md)
+- [Create a project](../install-configure/control-access/projects.md)
 - [Deliver an application](../getting-started/deliver-an-application.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
-- [Set up and run promotion flows](../deploy-operate/manage-delivery/promote-vectors.md)
+- [Set up and run promotion flows](../deploy-promote/promote-vectors.md)
 
 :::
 
@@ -462,14 +462,14 @@ A `VectorTemplate` is a custom resource that defines how Konfidence assembles a 
 
 ::: details Pages that use this term
 
-- [Add configuration to a vector](../develop-integrate/vector-data/vector-configuration.md)
-- [Advanced features](../develop-integrate/advanced-features/index.md)
-- [Build vectors](../develop-integrate/observe-improve/build-vectors.md)
-- [Configure signing and verification](../develop-integrate/advanced-features/configure-signing-and-verification.md)
-- [Create a project](../deploy-operate/control-access/projects.md)
+- [Add configuration to a vector](../build-assemble/vector-data/vector-configuration.md)
+- [Advanced features](../build-assemble/advanced-features/index.md)
+- [Build vectors](../build-assemble/observe-improve/build-vectors.md)
+- [Configure signing and verification](../build-assemble/advanced-features/configure-signing-and-verification.md)
+- [Create a project](../install-configure/control-access/projects.md)
 - [Deliver an application](../getting-started/deliver-an-application.md)
 - [Delivery Flow](../core-concepts/delivery-flow.md)
-- [Publish artifacts](../develop-integrate/artifact-types/publish-artifacts.md)
+- [Publish artifacts](../build-assemble/artifact-types/publish-artifacts.md)
 - [Vectors and Artifacts](../core-concepts/vectors-and-artifacts.md)
 
 :::
