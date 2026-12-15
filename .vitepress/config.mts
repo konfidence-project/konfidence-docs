@@ -123,6 +123,16 @@ export default defineConfigWithTheme<ThemeConfig>({
         rel: "stylesheet",
       },
     ],
+    // Go resolves every module path under konfidence.cloud through this tag.
+    // It must sit on every page, 404.html included: Pages ignores ?go-get=1,
+    // and the go command reads the tag from any status code.
+    [
+      "meta",
+      {
+        name: "go-import",
+        content: "konfidence.cloud git https://github.com/konfidence-project/konfidence",
+      },
+    ],
   ],
   title: "Konfidence",
   description: "Public Documentation for Project Konfidence",
