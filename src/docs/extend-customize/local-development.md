@@ -206,6 +206,39 @@ kden login
 
 If you use the setup without an identity provider, the default endpoint is `http://localhost:8090/api`. You can change it with `kden config set api-endpoint <url>`.
 
+To make direct API requests with a bearer token, start the [workload identity simulator](#workload-identity-simulator) and request a token from its helper endpoint:
+
+```bash
+TOKEN=$(curl -s http://localhost:8092/token | jq -r .id_token)
+```
+
+Pass the token in the `Authorization` header of your requests:
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" https://api.localhost/api/v1/<endpoint>
+```
+
+The token's subject is `repo:konfidence-project/konfidence:*` with issuer `https://id.localhost`. Before using it with a project endpoint, bind a role to that subject. The `dev` role is sufficient for read access:
+
+```bash
+kubectl apply -f - <<'EOF'
+apiVersion: konfidence.cloud/v1alpha1
+kind: Project
+metadata:
+  name: my-project
+spec:
+  roleBindings:
+    dev:
+      - jwks:
+          endpoint: https://id.localhost/.well-known/openid-configuration
+          audience: https://konfidence.example/api
+          claims:
+            sub: "repo:konfidence-project/konfidence:*"
+EOF
+```
+
+For the full role reference, see [Grant teams access to a project](../deploy-operate/control-access/access-control.md).
+
 ## Optional services
 
 Add these services only when your change needs them.
