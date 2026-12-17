@@ -78,7 +78,7 @@ The artifact type identifier links the artifact to its deployer and destination.
 
 For example, an artifact of type `helm.konfidence.cloud` can be deployed in a landscape when
 
-- a deployer for that type is installed (for example the [Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md)
+- a deployer for that type is installed (for example the [Kubernetes deployer](../install-configure/install/deployer/kubernetes.md)
 - and the landscape contains a deployment target for it (for example defined by a kubeconfig).
 
 ## Responsibilities at a glance
@@ -96,6 +96,6 @@ Application developers and platform operators provide the inputs Konfidence need
 Use these pages to explore landscape boundaries or configure deployments:
 
 - [Landscapes and stages](./landscapes-and-stages.md) explains operational and delivery boundaries.
-- [Types of artifacts](../develop-integrate/artifact-types/index.md) helps application developers choose and author supported artifacts.
-- [Choose a deployer](../deploy-operate/install/deployer/overview.md) explains how operators select deployers and their supported artifact types.
-- [Configure deployment targets for a landscape](../deploy-operate/manage-delivery/deployment-targets.md) explains how to configure a destination for an artifact type.
+- [Types of artifacts](../build-assemble/artifact-types/index.md) helps application developers choose and author supported artifacts.
+- [Choose a deployer](../install-configure/install/deployer/overview.md) explains how operators select deployers and their supported artifact types.
+- [Configure deployment targets for a landscape](../install-configure/manage-delivery/deployment-targets.md) explains how to configure a destination for an artifact type.

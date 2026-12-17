@@ -27,7 +27,7 @@ kubectl -n konfidence-system port-forward svc/konfidence-api 8090:8090
 
 ## Install the edge gateway
 
-Konfidence ships no gateway. In this guide, you act as the cluster admin and install Envoy Gateway. Its edge gateway receives traffic on `localhost:9090`. [Set up Envoy Gateway](../deploy-operate/install/deployer/kubernetes/envoy-gateway.md) explains each resource.
+Konfidence ships no gateway. In this guide, you act as the cluster admin and install Envoy Gateway. Its edge gateway receives traffic on `localhost:9090`. [Set up Envoy Gateway](../install-configure/install/deployer/kubernetes/envoy-gateway.md) explains each resource.
 
 1. Install the Gateway API and Envoy Gateway CRDs:
 
@@ -128,7 +128,7 @@ kubectl -n kden-l-dev get pods
 kubectl -n kden-l-dev get events --sort-by=.lastTimestamp
 ```
 
-For further checks, see [Stage troubleshooting](../deploy-operate/manage-delivery/stages.md#troubleshooting).
+For further checks, see [Stage troubleshooting](../deploy-promote/stages.md#troubleshooting).
 
 :::
 
@@ -201,7 +201,7 @@ $ kden stage list -p example-app -l prod --output pretty
  prod-eu12   prod-eu12   prod        prod-eu12-7f3k2m9d4qxzc   Ready
 ```
 
-Once the status is `Ready`, the application is running in production. For rollout problems, see [Stage troubleshooting](../deploy-operate/manage-delivery/stages.md#troubleshooting).
+Once the status is `Ready`, the application is running in production. For rollout problems, see [Stage troubleshooting](../deploy-promote/stages.md#troubleshooting).
 
 ### Confirm the delivered vector
 
