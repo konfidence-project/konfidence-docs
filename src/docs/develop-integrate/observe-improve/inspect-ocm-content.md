@@ -292,8 +292,8 @@ it:
 
 ## UI: vector diff in the promotion flow
 
-When a [vector promotion](../../deploy-operate/manage-delivery/promote-vectors.md) reaches a stage, Konfidence shows
-a diff between the incoming vector and the vector currently deployed to that stage. This gives reviewers a focused view
+When a [vector promotion](../../deploy-operate/manage-delivery/promote-vectors.md) reaches a stage, Konfidence UI shows
+a diff between the incoming vector and target stage's desired vector. This gives reviewers a focused view
 of what will change before they approve or reject the promotion.
 
 The diff view in the UI uses the same data as the vector diff endpoint. It shows:
@@ -301,8 +301,6 @@ The diff view in the UI uses the same data as the vector diff endpoint. It shows
 - **Components** - which artifact versions changed, were added, or were removed.
 - **Features** - feature flag values that changed between the two vectors.
 - **Authored config** - authored configuration entries that changed.
-
-Unchanged entries are hidden by default. The UI provides a toggle to include them.
 
 ## API reference
 

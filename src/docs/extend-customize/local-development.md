@@ -218,6 +218,27 @@ Pass the token in the `Authorization` header of your requests:
 curl -H "Authorization: Bearer $TOKEN" https://api.localhost/api/v1/<endpoint>
 ```
 
+The token's subject is `repo:konfidence-project/konfidence:*` with issuer `https://id.localhost`. Before using it with a project endpoint, bind a role to that subject. The `dev` role is sufficient for read access:
+
+```bash
+kubectl apply -f - <<'EOF'
+apiVersion: konfidence.cloud/v1alpha1
+kind: Project
+metadata:
+  name: my-project
+spec:
+  roleBindings:
+    dev:
+      - jwks:
+          endpoint: https://id.localhost/.well-known/openid-configuration
+          audience: https://konfidence.example/api
+          claims:
+            sub: "repo:konfidence-project/konfidence:*"
+EOF
+```
+
+For the full role reference, see [Grant teams access to a project](../deploy-operate/control-access/access-control.md).
+
 ## Optional services
 
 Add these services only when your change needs them.
