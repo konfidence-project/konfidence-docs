@@ -345,7 +345,7 @@ From the deployer repository, check that its pod is running:
 kubectl get pods -l app.kubernetes.io/name=kubernetes-landscape-orchestrator
 ```
 
-The pod should reach `1/1 Running`. For the deployer's supported resources and configuration, see [Install the Kubernetes deployer](../deploy-operate/install/deployer/kubernetes.md).
+The pod should reach `1/1 Running`. For the deployer's supported resources and configuration, see [Install the Kubernetes deployer](../install-configure/install/deployer/kubernetes.md).
 
 ## Stop the local setup
 

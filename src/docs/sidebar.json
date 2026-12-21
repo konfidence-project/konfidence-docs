@@ -1,5 +1,9 @@
 [
   {
+    "text": "Documentation guide",
+    "link": "/docs/overview"
+  },
+  {
     "text": "Getting started",
     "collapsed": false,
     "items": [
@@ -40,83 +44,7 @@
     ]
   },
   {
-    "text": "Develop & Integrate",
-    "collapsed": true,
-    "items": [
-      {
-        "text": "Your application in Konfidence",
-        "link": "/docs/develop-integrate/prepare-your-application"
-      },
-      {
-        "text": "Artifacts",
-        "link": "/docs/develop-integrate/artifact-types/",
-        "items": [
-          {
-            "text": "Types of artifacts",
-            "link": "/docs/develop-integrate/artifact-types/"
-          },
-          {
-            "text": "Kustomize",
-            "link": "/docs/develop-integrate/artifact-types/kustomize"
-          },
-          {
-            "text": "Helm",
-            "link": "/docs/develop-integrate/artifact-types/helm"
-          },
-          {
-            "text": "Publish artifacts",
-            "link": "/docs/develop-integrate/artifact-types/publish-artifacts"
-          }
-        ]
-      },
-      {
-        "text": "Build vectors",
-        "link": "/docs/develop-integrate/observe-improve/build-vectors"
-      },
-      {
-        "text": "Advanced features",
-        "link": "/docs/develop-integrate/advanced-features/",
-        "items": [
-          {
-            "text": "Read feature flags in your application",
-            "link": "/docs/develop-integrate/advanced-features/feature-flags"
-          },
-          {
-            "text": "Expose a Service through stage ingress",
-            "link": "/docs/develop-integrate/advanced-features/expose-service"
-          },
-          {
-            "text": "Configure signing and verification",
-            "link": "/docs/develop-integrate/advanced-features/configure-signing-and-verification"
-          },
-          {
-            "text": "Vector Data / Configuration",
-            "collapsed": true,
-            "items": [
-              {
-                "text": "Overview",
-                "link": "/docs/develop-integrate/vector-data/overview"
-              },
-              {
-                "text": "Add configuration to a vector",
-                "link": "/docs/develop-integrate/vector-data/vector-configuration"
-              },
-              {
-                "text": "Add deployment results to an artifact",
-                "link": "/docs/develop-integrate/vector-data/deployment-results"
-              },
-              {
-                "text": "Access vector data in your application",
-                "link": "/docs/develop-integrate/vector-data/access-vector-data"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "text": "Deploy & Operate",
+    "text": "Install & Configure",
     "collapsed": true,
     "items": [
       {
@@ -124,15 +52,19 @@
         "items": [
           {
             "text": "System architecture",
-            "link": "/docs/deploy-operate/plan/system-architecture"
+            "link": "/docs/install-configure/plan/system-architecture"
           },
           {
             "text": "Plan for high availability",
-            "link": "/docs/deploy-operate/plan/high-availability"
+            "link": "/docs/install-configure/plan/high-availability"
           },
           {
             "text": "Gateway routing",
-            "link": "/docs/deploy-operate/plan/gateway-routing"
+            "link": "/docs/install-configure/plan/gateway-routing"
+          },
+          {
+            "text": "Choose a deployer",
+            "link": "/docs/install-configure/install/deployer/overview"
           }
         ]
       },
@@ -141,47 +73,42 @@
         "items": [
           {
             "text": "Install Konfidence",
-            "link": "/docs/deploy-operate/install/konfidence-installation"
+            "link": "/docs/install-configure/install/konfidence-installation"
           },
           {
             "text": "Give teams access to the dashboard and API",
-            "link": "/docs/deploy-operate/install/expose-api"
-          },
-          {
-            "text": "Choose and install deployers",
-            "collapsed": true,
-            "items": [
-              {
-                "text": "Choose a deployer",
-                "link": "/docs/deploy-operate/install/deployer/overview"
-              },
-              {
-                "text": "Install the Kubernetes deployer",
-                "link": "/docs/deploy-operate/install/deployer/kubernetes"
-              },
-              {
-                "text": "Supported Gateways",
-                "collapsed": true,
-                "items": [
-                  {
-                    "text": "Envoy Gateway",
-                    "link": "/docs/deploy-operate/install/deployer/kubernetes/envoy-gateway"
-                  },
-                  {
-                    "text": "Istio",
-                    "link": "/docs/deploy-operate/install/deployer/kubernetes/istio"
-                  },
-                  {
-                    "text": "Traefik",
-                    "link": "/docs/deploy-operate/install/deployer/kubernetes/traefik"
-                  }
-                ]
-              }
-            ]
+            "link": "/docs/install-configure/install/expose-api"
           },
           {
             "text": "Connect artifact registries",
-            "link": "/docs/deploy-operate/install/connect-registries"
+            "link": "/docs/install-configure/install/connect-registries"
+          }
+        ]
+      },
+      {
+        "text": "Install deployers",
+        "items": [
+          {
+            "text": "Install the Kubernetes deployer",
+            "link": "/docs/install-configure/install/deployer/kubernetes"
+          },
+          {
+            "text": "Supported gateways",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "Envoy Gateway",
+                "link": "/docs/install-configure/install/deployer/kubernetes/envoy-gateway"
+              },
+              {
+                "text": "Istio",
+                "link": "/docs/install-configure/install/deployer/kubernetes/istio"
+              },
+              {
+                "text": "Traefik",
+                "link": "/docs/install-configure/install/deployer/kubernetes/traefik"
+              }
+            ]
           }
         ]
       },
@@ -190,15 +117,15 @@
         "items": [
           {
             "text": "Create a project",
-            "link": "/docs/deploy-operate/control-access/projects"
+            "link": "/docs/install-configure/control-access/projects"
           },
           {
             "text": "Grant teams access to a project",
-            "link": "/docs/deploy-operate/control-access/access-control"
+            "link": "/docs/install-configure/control-access/access-control"
           },
           {
             "text": "Grant CI pipelines access",
-            "link": "/docs/deploy-operate/control-access/grant-ci-access"
+            "link": "/docs/install-configure/control-access/grant-ci-access"
           }
         ]
       },
@@ -207,11 +134,11 @@
         "items": [
           {
             "text": "Create a landscape",
-            "link": "/docs/deploy-operate/manage-delivery/landscapes"
+            "link": "/docs/install-configure/manage-delivery/landscapes"
           },
           {
             "text": "Configure deployment targets for a landscape",
-            "link": "/docs/deploy-operate/manage-delivery/deployment-targets"
+            "link": "/docs/install-configure/manage-delivery/deployment-targets"
           },
           {
             "text": "Configure landscape services",
@@ -219,26 +146,102 @@
             "items": [
               {
                 "text": "Choose landscape services",
-                "link": "/docs/deploy-operate/install/runtime-components/overview"
+                "link": "/docs/install-configure/install/runtime-components/overview"
               },
               {
                 "text": "Install the Vector Data Service",
-                "link": "/docs/deploy-operate/install/runtime-components/vector-data-service"
+                "link": "/docs/install-configure/install/runtime-components/vector-data-service"
               }
             ]
           }
         ]
+      }
+    ]
+  },
+  {
+    "text": "Build & Assemble",
+    "collapsed": true,
+    "link": "/docs/build-assemble/",
+    "items": [
+      {
+        "text": "Prepare your application",
+        "link": "/docs/build-assemble/prepare-your-application"
       },
+      {
+        "text": "Artifacts",
+        "items": [
+          {
+            "text": "Choose artifact types",
+            "link": "/docs/build-assemble/artifact-types/"
+          },
+          {
+            "text": "Author a Helm artifact",
+            "link": "/docs/build-assemble/artifact-types/helm"
+          },
+          {
+            "text": "Author a Kustomize artifact",
+            "link": "/docs/build-assemble/artifact-types/kustomize"
+          },
+          {
+            "text": "Publish artifacts",
+            "link": "/docs/build-assemble/artifact-types/publish-artifacts"
+          }
+        ]
+      },
+      {
+        "text": "Assemble vectors",
+        "link": "/docs/build-assemble/observe-improve/build-vectors"
+      },
+      {
+        "text": "Application configuration",
+        "items": [
+          {
+            "text": "Vector data overview",
+            "link": "/docs/build-assemble/vector-data/overview"
+          },
+          {
+            "text": "Add configuration to a vector",
+            "link": "/docs/build-assemble/vector-data/vector-configuration"
+          },
+          {
+            "text": "Access vector data in your application",
+            "link": "/docs/build-assemble/vector-data/access-vector-data"
+          },
+          {
+            "text": "Read feature flags in your application",
+            "link": "/docs/build-assemble/advanced-features/feature-flags"
+          },
+          {
+            "text": "Expose a Service through stage ingress",
+            "link": "/docs/build-assemble/advanced-features/expose-service"
+          },
+          {
+            "text": "Configure signing and verification",
+            "link": "/docs/build-assemble/advanced-features/configure-signing-and-verification"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Deploy & Promote",
+    "collapsed": true,
+    "link": "/docs/deploy-promote/",
+    "items": [
       {
         "text": "Run delivery",
         "items": [
           {
-            "text": "Create a stage",
-            "link": "/docs/deploy-operate/manage-delivery/stages"
+            "text": "Create a stage and deploy a vector",
+            "link": "/docs/deploy-promote/stages"
           },
           {
             "text": "Set up and run promotion flows",
-            "link": "/docs/deploy-operate/manage-delivery/promote-vectors"
+            "link": "/docs/deploy-promote/promote-vectors"
+          },
+          {
+            "text": "Add deployment results to an artifact",
+            "link": "/docs/deploy-promote/deployment-results"
           }
         ]
       }
